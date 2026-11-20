@@ -1,0 +1,683 @@
+TEST123<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAL – Bund der Angestellten Lehrkräfte</title>
+<meta name="description" content="Die Stimme der angestellten Lehrkräfte im öffentlichen Dienst. Mitglied werden für 1 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: kämpferisch, klar, seriös – ein Flugblatt, kein Behördenportal
+IDEA: Protest-Plakat / Streikschild, das in den Mitgliederbereich übergeht
+PICTURE: hochgehaltene Schilder mit „1 €“ und „Gleiche Arbeit – gleiche Rechte“
+COLOUR/TYPE: Signalrot #c8102e dominant, Tinte #101820, Weiß; Archivo 900 für Schlagzeilen
+LAYOUT: rote Vollband-Bühne, darunter weiße Bänder; intern: Seitenleiste + Inhalt, mobil gestapelt
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#101820,#eef1f4);--mut:light-dark(#5a6470,#9aa5b1);
+--red:#c8102e;--red2:light-dark(#a00d25,#e23a52);--line:light-dark(#e3e6ea,#26303a);--card:light-dark(#f5f6f8,#161e26);
+--ok:light-dark(#1f7a4d,#4cc28a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red2)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.logo b{background:var(--red);color:#fff;padding:2px 8px;border-radius:4px}
+nav.pub{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;max-width:34em}
+.hero .btn{border-color:#fff;color:#fff}.hero .btn.p{background:#fff;color:var(--red);border-color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.pt{border-top:4px solid var(--ink);padding-top:14px}
+.pt p{margin:.3em 0 0;color:var(--mut)}
+.dark{background:#101820;color:#eef1f4}.dark p{color:#c3cbd3}
+.big1{font-size:clamp(64px,10vw,120px);font-weight:900;line-height:1;color:var(--red)}
+form.f{display:grid;gap:14px;max-width:640px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}.seg label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);padding:8px 14px;border-radius:8px;font-weight:600}
+.seg input{width:18px;min-height:18px}
+.msg{padding:12px 14px;border-radius:8px;background:var(--card);border-left:4px solid var(--red)}
+.msg.ok{border-color:var(--ok)}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap}
+/* intern */
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 66px)}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.side a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.side a.on{background:var(--red);color:#fff}
+.side .who{padding:10px 12px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:auto}
+.main{padding:clamp(18px,3vw,36px) max(3vw,16px);max-width:1000px;width:100%}
+.list{display:grid;gap:10px}
+.item{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--bg)}
+a.item:hover{border-color:var(--red)}
+.meta{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);margin-left:6px;vertical-align:middle}
+.tag.f{background:var(--red);color:#fff;border-color:var(--red)}
+.post{padding:16px;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat{display:flex;flex-direction:column;height:min(70vh,640px);border:1px solid var(--line);border-radius:10px}
+.chat .log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.bub{max-width:80%;padding:8px 12px;border-radius:12px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--red);color:#fff}.bub.me .meta{color:#ffd6dc}
+.bar{height:26px;border-radius:6px;background:var(--card);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--red)}
+.bar span{position:absolute;inset:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;mix-blend-mode:normal}
+.pollopt{display:grid;gap:6px;margin:10px 0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side a{flex:none}.side .who{display:none}}
+@media(prefers-reduced-motion:no-preference){.hero svg .sign{animation:lift 3s ease-in-out infinite alternate;transform-origin:50% 100%}.hero svg .sign2{animation-delay:-1.5s}}
+@keyframes lift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#start"><b>BAL</b><span>Bund der Angestellten Lehrkräfte</span></a>
+  <nav class="pub" id="topnav"></nav>
+</div></header>
+
+<!-- ========== ÖFFENTLICH ========== -->
+<section id="v-start" class="view">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1>Wir haben Rechte.<br>Wir setzen sie durch.</h1>
+      <p>Angestellte Lehrkräfte sind keine Beamten zweiter Klasse. Wir sind Arbeitnehmer – mit Arbeitsrecht, Arbeitsgericht und Arbeitszeitschutz. Der BAL ist unsere Stimme im öffentlichen Dienst, bundesweit. Wir sitzen nicht in Gremien, wir klagen unsere Rechte ein.</p>
+      <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn p" href="#beitreten">Für 1 € Mitglied werden</a><a class="btn" href="#anmelden">Anmelden</a></p>
+    </div>
+    <svg viewBox="0 0 520 400" role="img" aria-label="Hochgehaltene Protestschilder">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e3e5"/></linearGradient></defs>
+      <ellipse cx="260" cy="388" rx="230" ry="10" fill="#000" opacity=".18"/>
+      <g class="sign"><rect x="96" y="210" width="12" height="178" fill="#5b1a24"/>
+        <rect x="20" y="70" width="170" height="150" rx="6" fill="url(#g)" transform="rotate(-6 105 145)"/>
+        <text x="105" y="168" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="74" fill="#c8102e" transform="rotate(-6 105 145)">1 €</text>
+        <text x="105" y="198" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="15" fill="#101820" transform="rotate(-6 105 145)">Beitrag am Anfang</text></g>
+      <g class="sign sign2"><rect x="300" y="236" width="12" height="152" fill="#5b1a24"/>
+        <rect x="200" y="30" width="300" height="214" rx="6" fill="#101820" transform="rotate(4 350 137)"/>
+        <g transform="rotate(4 350 137)" font-family="Archivo" font-weight="900" fill="#fff" text-anchor="middle">
+          <text x="350" y="100" font-size="34">ANGESTELLT</text><text x="350" y="142" font-size="34">HEISST:</text>
+          <text x="350" y="184" font-size="34" fill="#ff5a6e">RECHTE</text><text x="350" y="226" font-size="34" fill="#ff5a6e">HABEN</text></g></g>
+      <g fill="#101820" opacity=".9"><circle cx="60" cy="300" r="22"/><rect x="34" y="320" width="52" height="68" rx="20"/>
+        <circle cx="440" cy="300" r="22"/><rect x="414" y="320" width="52" height="68" rx="20"/>
+        <circle cx="200" cy="318" r="20"/><rect x="176" y="336" width="48" height="52" rx="18"/></g>
+    </svg>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Wofür wir stehen</h2>
+    <div class="grid3" style="margin-top:20px">
+      <div class="pt"><h3>Rechte einklagen statt verhandeln</h3><p>Wir sammeln Fälle, bündeln sie zu Musterverfahren und ziehen vor die Arbeitsgerichte – Befristung, Eingruppierung, Arbeitszeit, Gleichbehandlung.</p></div>
+      <div class="pt"><h3>Von Angestellten geführt</h3><p>Ämter und Funktionen übernehmen ausschließlich angestellte Lehrkräfte. Wer betroffen ist, entscheidet.</p></div>
+      <div class="pt"><h3>Offen für Beamte</h3><p>Beamtete Lehrkräfte können Mitglied werden und mitdiskutieren. Was wir für Angestellte erstreiten, verbessert die Schule für alle.</p></div>
+      <div class="pt"><h3>Modern und schnell</h3><p>Forum, interne Räume, Umfragen, eine Klärungsliste mit Fällen und ein KI-Assistent, der die häufigsten Fragen zu Vertrag und Rechten sofort beantwortet.</p></div>
+      <div class="pt"><h3>Bundesweit</h3><p>Angestellte Lehrkräfte gibt es in allen 16 Ländern. Wir vernetzen sie – jedes Land, jede Schulform.</p></div>
+      <div class="pt"><h3>Keine Nachteile für Frühe</h3><p>Wer früh dabei ist, trägt das Risiko des Anfangs. Darum zahlt am Anfang jede und jeder nur 1 €.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--card)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px;align-items:center">
+    <div><p class="meta" style="font-weight:800;color:var(--red2);margin:0 0 6px">Unsere Klärungsfrage Nr. 1</p>
+      <h2>Klassenfahrt: fünf Tage rund um die Uhr im Dienst</h2>
+      <p>Aufsicht am Tag, Bereitschaft in der Nacht – ohne Höchstarbeitszeit, ohne elf Stunden Ruhezeit, ohne Ausgleich. Für Arbeitnehmer gilt das Arbeitszeitgesetz. Wir lassen klären, ob das auf Klassenfahrten einfach ignoriert werden darf.</p></div>
+    <div class="list">
+      <div class="item"><strong>§ 3 und § 5 ArbZG</strong><div class="meta">Höchstens 8 (10) Stunden täglich, 11 Stunden Ruhezeit – gilt für Arbeitnehmer.</div></div>
+      <div class="item"><strong>Kein Zwangsverzicht auf Reisekosten</strong><div class="meta">BAG, 16.10.2012 – 9 AZR 183/11</div></div>
+      <div class="item"><strong>Teilzeit: Bezahlung wie Vollzeit für die Fahrt</strong><div class="meta">LAG Düsseldorf, 25.03.2010 – 11 Sa 1524/09</div></div>
+      <a class="btn p" href="#beitreten">Betroffen? Mitglied werden und Fall melden</a>
+    </div>
+  </div></div>
+
+  <div class="band dark"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center">
+    <div class="big1">1 €</div>
+    <div><h2>Ein Euro, bis wir stark genug sind.</h2><p>Der Beitrag bleibt bei 1 €, bis die Gewerkschaft eine einflussreiche Größe erreicht hat. Über jede spätere Änderung entscheiden die Mitglieder.</p>
+    <p><a class="btn p" href="#beitreten">Jetzt beitreten</a></p></div>
+  </div></div>
+</section>
+
+<section id="v-beitreten" class="view hidden"><div class="band"><div class="wrap">
+  <h2>Mitglied werden</h2>
+  <p style="max-width:40em;color:var(--mut)">Nach der Anmeldung prüfen wir kurz deinen Antrag und schalten dich dann frei. So bleibt der Mitgliederbereich unter uns.</p>
+  <form class="f" id="f-join" autocomplete="on">
+    <div class="row2"><label>Vorname<input name="vorname" required autocomplete="given-name"></label><label>Nachname<input name="nachname" required autocomplete="family-name"></label></div>
+    <label>Anzeigename im Forum <small>So sehen dich andere Mitglieder, z. B. „Lena aus Kassel“</small><input name="anzeigename" required minlength="2" maxlength="40"></label>
+    <div class="row2"><label>E-Mail<input type="email" name="email" required autocomplete="email"></label><label>Passwort <small>mind. 10 Zeichen</small><input type="password" name="passwort" required minlength="10" autocomplete="new-password"></label></div>
+    <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:600;margin-bottom:6px">Beschäftigung</legend>
+      <div class="seg"><label><input type="radio" name="beschaeftigung" value="angestellt" checked> angestellt</label><label><input type="radio" name="beschaeftigung" value="beamtet"> verbeamtet</label></div>
+      <small style="color:var(--mut)">Funktionen in der Gewerkschaft können nur angestellte Lehrkräfte übernehmen.</small></fieldset>
+    <label class="chk"><input type="checkbox" name="befristet"> Mein Vertrag ist befristet</label>
+    <div class="row2"><label>Bundesland<select name="bundesland" required id="sel-bl"></select></label><label>Schulform<select name="schulform" id="sel-sf"></select></label></div>
+    <div class="row2"><label>Entgeltgruppe <small>optional, z. B. E 11, E 13</small><input name="entgeltgruppe"></label><label>Schule <small>optional, nur für die Verwaltung sichtbar</small><input name="schule"></label></div>
+    <label>Straße und Hausnummer<input name="strasse" autocomplete="street-address"></label>
+    <div class="row2"><label>PLZ<input name="plz" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label><label>Ort<input name="ort" autocomplete="address-level2"></label></div>
+    <label>Telefon <small>optional</small><input name="telefon" type="tel" autocomplete="tel"></label>
+    <label class="chk"><input type="checkbox" name="beitrag" required> Ich zahle den Mitgliedsbeitrag von 1 €. Über die Zahlungsweise informieren wir nach der Freischaltung.</label>
+    <label class="chk"><input type="checkbox" name="einwilligung" required> Ich willige ausdrücklich ein, dass meine Angaben – einschließlich der Tatsache meiner Mitgliedschaft (Art. 9 DSGVO) – zur Mitgliederverwaltung gespeichert werden. Adresse, Schule und Telefon sieht nur die Verwaltung. Ich kann die Einwilligung jederzeit widerrufen. <a href="#datenschutz">Datenschutz</a></label>
+    <div id="join-msg" class="msg hidden" role="status"></div>
+    <button class="btn p" type="submit">Mitgliedschaft beantragen</button>
+  </form>
+</div></div></section>
+
+<section id="v-anmelden" class="view hidden"><div class="band"><div class="wrap">
+  <h2>Anmelden</h2>
+  <form class="f" id="f-login">
+    <label>E-Mail<input type="email" name="email" required autocomplete="email"></label>
+    <label>Passwort<input type="password" name="passwort" required autocomplete="current-password"></label>
+    <div id="login-msg" class="msg hidden" role="status"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">Anmelden</button><button class="btn" type="button" id="b-reset">Passwort vergessen</button></div>
+  </form>
+  <form class="f hidden" id="f-newpw" style="margin-top:24px">
+    <h3>Neues Passwort festlegen</h3>
+    <label>Neues Passwort<input type="password" name="pw" required minlength="10" autocomplete="new-password"></label>
+    <button class="btn p">Speichern</button>
+  </form>
+</div></div></section>
+
+<section id="v-datenschutz" class="view hidden"><div class="band"><div class="wrap" style="max-width:760px">
+  <h2>Datenschutz</h2>
+  <p><strong>Entwurf – vor dem Start rechtlich prüfen lassen.</strong></p>
+  <p>Verantwortlich: <span id="ds-verantwortlich"></span>. Wir verarbeiten die im Beitrittsformular angegebenen Daten zur Mitgliederverwaltung, zur Kommunikation im Mitgliederbereich und zur Durchsetzung von Mitgliederrechten. Die Gewerkschaftszugehörigkeit ist eine besondere Kategorie personenbezogener Daten (Art. 9 DSGVO); Rechtsgrundlage ist deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO) bzw. Art. 9 Abs. 2 lit. d DSGVO.</p>
+  <p>Speicherort: Server der Supabase Inc. in Frankfurt am Main (EU). Adresse, Schule, Telefon und Klarname sehen nur Personen mit Verwaltungsrechten. Andere Mitglieder sehen Anzeigename, Bundesland, Schulform und Beschäftigungsart.</p>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerruf der Einwilligung sowie das Beschwerderecht bei einer Aufsichtsbehörde.</p>
+</div></div></section>
+
+<section id="v-impressum" class="view hidden"><div class="band"><div class="wrap" style="max-width:760px">
+  <h2>Impressum</h2><div id="impressum-text"></div>
+</div></div></section>
+
+<!-- ========== INTERN ========== -->
+<section id="v-intern" class="view hidden">
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main" id="main"></main>
+  </div>
+</section>
+
+<footer class="band" id="foot"><div class="wrap"><span>© BAL – Bund der Angestellten Lehrkräfte</span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+/* ===== HIER ANPASSEN: Angaben für Impressum, Datenschutz und SEPA ===== */
+const VEREIN={
+  name:'BAL – Bund der Angestellten Lehrkräfte (in Gründung)',
+  anschrift:'[Straße Nr., PLZ Ort]',
+  vertreten:'[Vorname Nachname, Vorsitz]',
+  email:'[kontakt@ihre-domain.de]',
+  register:'Eintragung ins Vereinsregister beantragt',
+  glaeubiger_id:'[SEPA-Gläubiger-ID, bei der Bundesbank beantragen]',
+  iban_verein:'[IBAN des Vereinskontos]'
+};
+/* ===================================================================== */
+const SB_URL='https://uzkxfetnuoeodoefapph.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6a3hmZXRudW9lb2RvZWZhcHBoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxMjI4MjgsImV4cCI6MjExMDY5ODgyOH0.bdE81jhkvM53I2BJH9zRyulfcbvN-VvHGXZntqhbWNs';
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=s=>new Date(s).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
+const LAENDER=['Baden-Württemberg','Bayern','Berlin','Brandenburg','Bremen','Hamburg','Hessen','Mecklenburg-Vorpommern','Niedersachsen','Nordrhein-Westfalen','Rheinland-Pfalz','Saarland','Sachsen','Sachsen-Anhalt','Schleswig-Holstein','Thüringen'];
+const SCHULFORMEN=['Grundschule','Haupt-/Realschule','Gesamtschule','Gymnasium','Berufliche Schule','Förderschule','Sonstige'];
+const opts=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('');
+$('#sel-bl').innerHTML='<option value="">Bitte wählen</option>'+opts(LAENDER);
+$('#sel-sf').innerHTML='<option value="">Bitte wählen</option>'+opts(SCHULFORMEN);
+$('#impressum-text').innerHTML=`<p>Angaben nach § 5 DDG</p><p><strong>${esc(VEREIN.name)}</strong><br>${esc(VEREIN.anschrift)}</p><p>Vertreten durch: ${esc(VEREIN.vertreten)}<br>E-Mail: ${esc(VEREIN.email)}</p><p>${esc(VEREIN.register)}</p><p>Verantwortlich für den Inhalt: ${esc(VEREIN.vertreten)}, Anschrift wie oben.</p>`;
+$('#ds-verantwortlich').textContent=VEREIN.name+', '+VEREIN.anschrift+', '+VEREIN.email;
+const STATUS={offen:'offen',in_pruefung:'in Prüfung',gutachten:'Rechtsgutachten',musterklage:'Musterklage',erledigt:'erledigt'};
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+
+let me=null, priv=null, people={}, rt=null;
+const say=(el,t,ok)=>{el.textContent=t;el.classList.remove('hidden');el.classList.toggle('ok',!!ok)};
+const nameOf=id=>{const p=people[id];if(!p)return 'Mitglied';return esc(p.anzeigename)+(p.funktion?`<span class="tag f">${esc(p.funktion)}</span>`:'')+(p.beschaeftigung==='beamtet'?'<span class="tag">verbeamtet</span>':'')};
+
+function topnav(){
+  $('#topnav').innerHTML = me
+    ? `<a class="btn s" href="#intern">Mitgliederbereich</a><button class="btn s" id="b-out">Abmelden</button>`
+    : `<a class="btn s" href="#anmelden">Anmelden</a><a class="btn s p" href="#beitreten">Mitglied werden</a>`;
+  const o=$('#b-out'); if(o) o.onclick=async()=>{await sb.auth.signOut();location.hash='#start'};
+}
+
+async function loadMe(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){me=null;priv=null;return}
+  const uid=session.user.id;
+  const [{data:p},{data:q}]=await Promise.all([
+    sb.from('profiles').select('*').eq('id',uid).maybeSingle(),
+    sb.from('mitglieder_privat').select('*').eq('id',uid).maybeSingle()]);
+  me=p; priv=q;
+  if(me&&me.mitglied_status==='aktiv'){
+    const {data}=await sb.from('profiles').select('id,anzeigename,bundesland,schulform,beschaeftigung,befristet,funktion,is_admin,mitglied_status,bio,mitgliedsnummer');
+    people={};(data||[]).forEach(x=>people[x.id]=x);
+  }
+}
+
+/* ---------- Routing ---------- */
+const PUB=['start','beitreten','anmelden','datenschutz','impressum'];
+async function route(){
+  const h=(location.hash||'#start').slice(1);
+  if(h.includes('access_token')||h.includes('error_description')) return;
+  if(rt){sb.removeChannel(rt);rt=null}
+  topnav();
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+  const pub=PUB.includes(h.split('-')[0])&&!h.startsWith('intern');
+  if(pub||!h){ $('#v-'+(h||'start')).classList.remove('hidden'); $('#foot').classList.remove('hidden'); scrollTo(0,0); return }
+  if(!me){location.hash='#anmelden';return}
+  $('#foot').classList.add('hidden');
+  $('#v-intern').classList.remove('hidden');
+  renderSide(h);
+  if(me.mitglied_status!=='aktiv'){ return renderPending() }
+  const [page,arg]=h.split(/-(.+)/);
+  const fn={klaerung:pKlaerung,frage:pFrage,wissen:pWissen,assistent:pAssistent,intern:pUebersicht,forum:pForum,kat:pKategorie,thema:pThema,raeume:pRaeume,raum:pRaum,nachrichten:pDMs,dm:pDM,umfragen:pUmfragen,mitglieder:pMitglieder,profil:pProfil,verwaltung:pVerwaltung}[page]||pUebersicht;
+  $('#main').innerHTML='<p class="meta">Lädt …</p>';
+  try{await fn(arg)}catch(e){$('#main').innerHTML=`<div class="msg">Fehler: ${esc(e.message||e)}</div>`}
+}
+function renderSide(h){
+  const p=h.split('-')[0];
+  const L=[['intern','Übersicht'],['klaerung','Klärungsliste',['frage']],['assistent','KI-Assistent'],['wissen','Wissen'],['forum','Forum',['kat','thema']],['raeume','Räume',['raum']],['nachrichten','Nachrichten',['dm']],['umfragen','Umfragen'],['mitglieder','Mitglieder'],['profil','Mein Profil']];
+  if(me?.is_admin&&me.mitglied_status==='aktiv') L.push(['verwaltung','Verwaltung']);
+  $('#side').innerHTML=(me.mitglied_status==='aktiv'?L:[['profil','Mein Profil']]).map(([k,t,al])=>`<a href="#${k}" class="${p===k||(al||[]).includes(p)?'on':''}">${t}</a>`).join('')
+    +`<div class="who">${esc(me.anzeigename)}<br>Nr. ${me.mitgliedsnummer}</div>`;
+}
+function renderPending(){
+  const st=me.mitglied_status;
+  $('#main').innerHTML=`<h2>${st==='beantragt'?'Dein Antrag wird geprüft':'Kein Zugang'}</h2>
+  <div class="msg">${st==='beantragt'?'Danke für deinen Beitritt! Sobald die Verwaltung dich freischaltet, siehst du hier Forum, Räume und Umfragen.':'Deine Mitgliedschaft ist nicht aktiv. Bitte wende dich an die Verwaltung.'}</div>`;
+}
+const err=e=>{if(e)throw e};
+
+/* ---------- Übersicht ---------- */
+async function pUebersicht(){
+  const [{data:th},{data:um},{data:kf},{data:kz}]=await Promise.all([
+    sb.from('forum_themen').select('id,titel,autor_id,created_at').order('created_at',{ascending:false}).limit(5),
+    sb.from('umfragen').select('id,frage,created_at').order('created_at',{ascending:false}).limit(3),
+    sb.from('klaerungsfragen').select('id,titel,status').neq('status','erledigt').order('prioritaet').limit(3),
+    sb.rpc('klaerung_zahlen')]);
+  const Z={};(kz||[]).forEach(z=>Z[z.frage_id]=z);
+  const n=Object.values(people).filter(p=>p.mitglied_status==='aktiv').length;
+  $('#main').innerHTML=`<h2>Hallo ${esc(me.anzeigename)}</h2>
+  <p class="meta">${n} aktive Mitglieder · ${me.beschaeftigung==='angestellt'?'angestellt':'verbeamtet'}${me.funktion?' · '+esc(me.funktion):''}</p>
+  <h3 style="margin-top:24px">Oben auf der Klärungsliste</h3><div class="list">${(kf||[]).map((f,i)=>`<a class="item" href="#frage-${f.id}"><strong>${i+1}. ${esc(f.titel)}</strong><div class="meta">${STATUS[f.status]} · ${Z[f.id]?.betroffen||0} betroffen</div></a>`).join('')}</div>
+  <p><a class="btn s" href="#assistent">Frage an den KI-Assistenten</a></p>
+  <h3 style="margin-top:24px">Neu im Forum</h3><div class="list">${(th||[]).map(t=>`<a class="item" href="#thema-${t.id}"><strong>${esc(t.titel)}</strong><div class="meta">${nameOf(t.autor_id)} · ${dt(t.created_at)}</div></a>`).join('')||'<p class="meta">Noch keine Themen – eröffne das erste!</p>'}</div>
+  <h3 style="margin-top:24px">Aktuelle Umfragen</h3><div class="list">${(um||[]).map(u=>`<a class="item" href="#umfragen"><strong>${esc(u.frage)}</strong><div class="meta">${dt(u.created_at)}</div></a>`).join('')||'<p class="meta">Noch keine Umfragen.</p>'}</div>`;
+}
+
+/* ---------- Klärungsliste ---------- */
+const istFunktion=()=>me.is_admin||!!me.funktion;
+async function pKlaerung(){
+  const [{data:fs,error},{data:kz},{data:mine}]=await Promise.all([
+    sb.from('klaerungsfragen').select('id,titel,kurz,status,prioritaet').order('prioritaet').order('created_at'),
+    sb.rpc('klaerung_zahlen'),sb.from('klaerung_betroffen').select('frage_id').eq('mitglied_id',me.id)]);err(error);
+  const Z={};(kz||[]).forEach(z=>Z[z.frage_id]=z);const M=new Set((mine||[]).map(x=>x.frage_id));
+  const offen=fs.filter(f=>f.status!=='erledigt'),fertig=fs.filter(f=>f.status==='erledigt');
+  const row=(f,i)=>`<a class="item" href="#frage-${f.id}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start">
+    <span style="font-weight:900;font-size:26px;line-height:1;color:var(--red2);min-width:1.4em">${i+1}</span>
+    <span><strong>${esc(f.titel)}</strong><span class="tag${f.status==='musterklage'?' f':''}">${STATUS[f.status]}</span>${M.has(f.id)?'<span class="tag">du bist betroffen</span>':''}
+    <div class="meta" style="margin-top:4px">${esc(f.kurz)}</div>
+    <div class="meta" style="margin-top:4px"><strong>${Z[f.id]?.betroffen||0}</strong> betroffen · <strong>${Z[f.id]?.klagebereit||0}</strong> klagebereit</div></span></a>`;
+  $('#main').innerHTML=`<div class="toolbar"><h2 style="margin:0">Zu klärende Fragen</h2><button class="btn p s" id="b-vor">Frage vorschlagen</button></div>
+  <p class="meta">Die Liste ist nach Priorität geordnet. Melde dich bei jeder Frage, die dich betrifft – je mehr Fälle, desto stärker das Musterverfahren.</p>
+  <form class="f hidden" id="f-vor" style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:10px">
+    <label>Titel<input name="titel" required minlength="5" maxlength="200" placeholder="z. B. Konferenzen außerhalb der Arbeitszeit bei Teilzeit"></label>
+    <label>Worum geht es? <small>kurz, max. 600 Zeichen</small><textarea name="kurz" required maxlength="600" style="min-height:80px"></textarea></label>
+    <label>Sachverhalt <small>optional: Wie läuft es in der Praxis?</small><textarea name="sachverhalt"></textarea></label>
+    <button class="btn p">Vorschlagen</button></form>
+  <div class="list">${offen.map(row).join('')}</div>
+  ${fertig.length?`<h3 style="margin-top:28px">Erledigt</h3><div class="list">${fertig.map(row).join('')}</div>`:''}`;
+  $('#b-vor').onclick=()=>$('#f-vor').classList.toggle('hidden');
+  $('#f-vor').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const {data,error}=await sb.from('klaerungsfragen').insert({titel:f.get('titel'),kurz:f.get('kurz'),sachverhalt:f.get('sachverhalt')||null}).select('id').single();
+    if(error)return alert2(error);location.hash='#frage-'+data.id};
+}
+async function pFrage(id){
+  const [{data:f,error},{data:kz},{data:bs},{data:ks}]=await Promise.all([
+    sb.from('klaerungsfragen').select('*').eq('id',id).single(),sb.rpc('klaerung_zahlen'),
+    sb.from('klaerung_betroffen').select('*').eq('frage_id',id),
+    sb.from('klaerung_kommentare').select('*').eq('frage_id',id).order('created_at')]);err(error);
+  const z=(kz||[]).find(x=>x.frage_id==id)||{};const mine=(bs||[]).find(b=>b.mitglied_id===me.id);
+  const sec=(t,v)=>v?`<h3 style="margin-top:20px">${t}</h3><div class="post">${esc(v)}</div>`:'';
+  $('#main').innerHTML=`<p><a href="#klaerung">← Klärungsliste</a></p>
+  <h2>${esc(f.titel)}</h2><p class="meta"><span class="tag${f.status==='musterklage'?' f':''}" style="margin:0">${STATUS[f.status]}</span> · Priorität ${f.prioritaet} · <strong>${z.betroffen||0}</strong> betroffen · <strong>${z.klagebereit||0}</strong> klagebereit</p>
+  <p style="font-size:18px">${esc(f.kurz)}</p>
+  ${sec('Sachverhalt',f.sachverhalt)}${sec('Rechtslage',f.rechtslage)}${sec('Unser Ziel',f.ziel)}
+  <div style="margin-top:26px;padding:16px;border:2px solid var(--red);border-radius:10px">
+    <h3>${mine?'Du bist als betroffen gemeldet':'Betrifft dich das?'}</h3>
+    <form class="f" id="f-betr">
+      <label>Deine Schilderung <small>Nur für dich und die Funktionsträger sichtbar. Datum, Dauer, Stunden, was passiert ist.</small><textarea name="s" maxlength="5000">${esc(mine?.schilderung)}</textarea></label>
+      <label class="chk"><input type="checkbox" name="k" ${mine?.klagebereit?'checked':''}> Ich wäre bereit, als Klägerin/Kläger in einem Musterverfahren aufzutreten</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">${mine?'Aktualisieren':'Als betroffen melden'}</button>${mine?'<button type="button" class="btn" id="b-zur">Meldung zurückziehen</button>':''}</div>
+      <p class="meta" style="margin:0">Tipp: Ansprüche verfallen nach § 37 TV-L/TV-H sechs Monate nach Fälligkeit. Mach sie vorsorglich schriftlich bei deinem Arbeitgeber geltend.</p>
+    </form></div>
+  ${istFunktion()?`<details style="margin-top:24px"><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">Bearbeiten (Funktion) und Meldungen ansehen</summary>
+    <form class="f" id="f-edit" style="margin-top:12px">
+      <div class="row2"><label>Status<select name="status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${k===f.status?' selected':''}>${v}</option>`).join('')}</select></label><label>Priorität <small>1 = ganz oben</small><input type="number" name="prioritaet" value="${f.prioritaet}" min="1"></label></div>
+      <label>Titel<input name="titel" value="${esc(f.titel)}" required></label>
+      <label>Kurzbeschreibung<textarea name="kurz" maxlength="600">${esc(f.kurz)}</textarea></label>
+      <label>Sachverhalt<textarea name="sachverhalt">${esc(f.sachverhalt)}</textarea></label>
+      <label>Rechtslage<textarea name="rechtslage" style="min-height:200px">${esc(f.rechtslage)}</textarea></label>
+      <label>Ziel<textarea name="ziel">${esc(f.ziel)}</textarea></label>
+      <button class="btn p">Speichern</button></form>
+    <h3 style="margin-top:20px">Meldungen (${(bs||[]).length})</h3>
+    <div class="list">${(bs||[]).map(b=>`<div class="item"><strong>${nameOf(b.mitglied_id)}</strong>${b.klagebereit?'<span class="tag f">klagebereit</span>':''}<div class="meta">${dt(b.created_at)} · ${esc(people[b.mitglied_id]?.bundesland)}</div>${b.schilderung?`<p style="white-space:pre-wrap;margin:.5em 0 0">${esc(b.schilderung)}</p>`:''}</div>`).join('')||'<p class="meta">Noch keine Meldungen.</p>'}</div>
+  </details>`:''}
+  <h3 style="margin-top:28px">Diskussion</h3>
+  <div class="list">${(ks||[]).map(k=>`<div><div class="post">${esc(k.inhalt)}</div><p class="meta">${nameOf(k.autor_id)} · ${dt(k.created_at)}</p></div>`).join('')||'<p class="meta">Noch keine Beiträge.</p>'}</div>
+  <form class="f" id="f-kom" style="margin-top:12px"><label>Beitrag schreiben<textarea name="t" required></textarea></label><button class="btn p">Senden</button></form>`;
+  $('#f-betr').onsubmit=async e=>{e.preventDefault();const g=new FormData(e.target);
+    const {error}=await sb.from('klaerung_betroffen').upsert({frage_id:+id,mitglied_id:me.id,schilderung:(g.get('s')||'').trim()||null,klagebereit:!!g.get('k')});if(error)return alert2(error);route()};
+  const z2=$('#b-zur');if(z2)z2.onclick=async()=>{const {error}=await sb.from('klaerung_betroffen').delete().eq('frage_id',id).eq('mitglied_id',me.id);if(error)return alert2(error);route()};
+  const fe=$('#f-edit');if(fe)fe.onsubmit=async e=>{e.preventDefault();const g=new FormData(e.target);const n=k=>(g.get(k)||'').trim()||null;
+    const {error}=await sb.from('klaerungsfragen').update({status:g.get('status'),prioritaet:+g.get('prioritaet')||100,titel:g.get('titel'),kurz:g.get('kurz'),sachverhalt:n('sachverhalt'),rechtslage:n('rechtslage'),ziel:n('ziel')}).eq('id',id);if(error)return alert2(error);route()};
+  $('#f-kom').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('klaerung_kommentare').insert({frage_id:+id,inhalt:e.target.t.value,autor_id:me.id});if(error)return alert2(error);route()};
+}
+
+/* ---------- Wissen ---------- */
+async function pWissen(){
+  const {data:ws,error}=await sb.from('wissen').select('*').order('sortierung');err(error);
+  const kats=[...new Set(ws.map(w=>w.kategorie))];
+  $('#main').innerHTML=`<div class="toolbar"><h2 style="margin:0">Wissen</h2>${istFunktion()?'<button class="btn p s" id="b-wneu">Eintrag hinzufügen</button>':''}</div>
+  <p class="meta">Geprüfte Antworten auf häufige Fragen. Daraus schöpft auch der KI-Assistent. Keine Rechtsberatung im Einzelfall.</p>
+  <label style="max-width:420px;margin:12px 0">Suchen<input id="wq" placeholder="z. B. Reisekosten, Befristung, Frist"></label>
+  <form class="f hidden" id="f-w" style="margin-bottom:20px;padding:16px;border:1px solid var(--line);border-radius:10px"><input type="hidden" name="id">
+    <div class="row2"><label>Kategorie<input name="kategorie" required list="kats"></label><label>Sortierung<input type="number" name="sortierung" value="100"></label></div>
+    <datalist id="kats">${kats.map(k=>`<option>${esc(k)}</option>`).join('')}</datalist>
+    <label>Frage<input name="frage" required></label><label>Antwort<textarea name="antwort" required style="min-height:160px"></textarea></label><label>Quellen<input name="quellen"></label>
+    <div style="display:flex;gap:10px"><button class="btn p">Speichern</button><button type="button" class="btn" id="b-wab">Abbrechen</button></div></form>
+  <div id="wl"></div>`;
+  const draw=()=>{const q=$('#wq').value.toLowerCase();
+    $('#wl').innerHTML=kats.map(k=>{const it=ws.filter(w=>w.kategorie===k&&(w.frage+' '+w.antwort+' '+(w.quellen||'')).toLowerCase().includes(q));
+      return it.length?`<h3 style="margin-top:22px">${esc(k)}</h3><div class="list">${it.map(w=>`<details class="item"><summary style="font-weight:800;cursor:pointer">${esc(w.frage)}</summary><p style="white-space:pre-wrap">${esc(w.antwort)}</p>${w.quellen?`<p class="meta">Quellen: ${esc(w.quellen)}</p>`:''}${istFunktion()?`<p style="display:flex;gap:8px"><button class="btn s" data-we="${w.id}">Bearbeiten</button><button class="btn s" data-wd="${w.id}">Löschen</button></p>`:''}</details>`).join('')}</div>`:''}).join('')||'<p class="meta">Nichts gefunden.</p>';
+    $('#wl').querySelectorAll('[data-we]').forEach(b=>b.onclick=()=>{const w=ws.find(x=>x.id==b.dataset.we);const F=$('#f-w');F.classList.remove('hidden');['id','kategorie','sortierung','frage','antwort','quellen'].forEach(k=>F[k].value=w[k]??'');F.scrollIntoView()});
+    $('#wl').querySelectorAll('[data-wd]').forEach(b=>b.onclick=async()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}const {error}=await sb.from('wissen').delete().eq('id',b.dataset.wd);if(error)return alert2(error);route()});};
+  $('#wq').oninput=draw;draw();
+  const bn=$('#b-wneu');if(bn)bn.onclick=()=>{const F=$('#f-w');F.reset();F.id.value='';F.classList.remove('hidden')};
+  $('#b-wab').onclick=()=>$('#f-w').classList.add('hidden');
+  $('#f-w').onsubmit=async e=>{e.preventDefault();const g=new FormData(e.target);const o={kategorie:g.get('kategorie'),sortierung:+g.get('sortierung')||100,frage:g.get('frage'),antwort:g.get('antwort'),quellen:g.get('quellen')||null,updated_at:new Date().toISOString()};
+    const id=g.get('id');const {error}=id?await sb.from('wissen').update(o).eq('id',id):await sb.from('wissen').insert(o);if(error)return alert2(error);route()};
+}
+
+/* ---------- KI-Assistent ---------- */
+let kiVerlauf=[];
+async function pAssistent(){
+  $('#main').innerHTML=`<h2>KI-Assistent</h2><p class="meta">Stell deine Frage zu Vertrag, Arbeitszeit, Klassenfahrt, Befristung oder Entgelt. Antworten beruhen auf unserer Wissenssammlung und der Klärungsliste – keine Rechtsberatung im Einzelfall.</p>
+  <div class="chat"><div class="log" id="log"></div><form id="f-ki"><input name="t" required maxlength="2000" placeholder="z. B. Muss ich auf der Klassenfahrt auf Reisekosten verzichten?" autocomplete="off"><button class="btn p">Fragen</button></form></div>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${['Gilt das Arbeitszeitgesetz auf Klassenfahrten?','Ich bin Teilzeit – bekomme ich mehr für die Klassenfahrt?','Welche Frist gilt für meine Ansprüche?'].map(q=>`<button class="btn s" data-q="${esc(q)}">${esc(q)}</button>`).join('')}<button class="btn s" id="b-kineu">Neues Gespräch</button></p>`;
+  const log=$('#log');
+  const add=(role,text)=>{log.insertAdjacentHTML('beforeend',`<div class="bub${role==='user'?' me':''}"><div class="meta">${role==='user'?'Du':'Assistent'}</div>${md(text)}</div>`);log.scrollTop=log.scrollHeight};
+  kiVerlauf.forEach(m=>add(m.role,m.content));
+  if(!kiVerlauf.length)add('assistant','Hallo! Ich beantworte Fragen rund um deine Rechte als angestellte Lehrkraft. Was möchtest du wissen?');
+  const frag=async q=>{add('user',q);const wait=document.createElement('div');wait.className='bub';wait.textContent='… denkt nach';log.append(wait);log.scrollTop=log.scrollHeight;
+    const {data,error}=await sb.functions.invoke('assistent',{body:{frage:q,verlauf:kiVerlauf}});wait.remove();
+    let msg=data?.antwort;
+    if(error){try{const j=await error.context.json();msg='⚠ '+(j.error||error.message)}catch(_){msg='⚠ '+error.message}}
+    if(data?.modus==='wissen')msg+='\n\n(Antwort aus der Wissenssammlung – der KI-Modus ist noch nicht aktiviert.)';
+    add('assistant',msg);if(!error){kiVerlauf.push({role:'user',content:q},{role:'assistant',content:data.antwort});kiVerlauf=kiVerlauf.slice(-12)}};
+  $('#f-ki').onsubmit=e=>{e.preventDefault();const v=e.target.t.value.trim();if(!v)return;e.target.t.value='';frag(v)};
+  $('#main').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>frag(b.dataset.q));
+  $('#b-kineu').onclick=()=>{kiVerlauf=[];route()};
+}
+
+/* ---------- Forum ---------- */
+async function pForum(){
+  const {data,error}=await sb.from('forum_kategorien').select('*').order('sortierung');err(error);
+  $('#main').innerHTML=`<h2>Forum</h2><div class="list">${data.map(k=>`<a class="item" href="#kat-${k.id}"><strong>${esc(k.name)}</strong><div class="meta">${esc(k.beschreibung)}</div></a>`).join('')}</div>`;
+}
+async function pKategorie(id){
+  const [{data:k},{data:th,error}]=await Promise.all([
+    sb.from('forum_kategorien').select('*').eq('id',id).single(),
+    sb.from('forum_themen').select('id,titel,autor_id,created_at,angeheftet').eq('kategorie_id',id).order('angeheftet',{ascending:false}).order('created_at',{ascending:false})]);err(error);
+  $('#main').innerHTML=`<p><a href="#forum">← Forum</a></p><h2>${esc(k?.name)}</h2>
+  <div class="list">${th.map(t=>`<a class="item" href="#thema-${t.id}"><strong>${t.angeheftet?'📌 ':''}${esc(t.titel)}</strong><div class="meta">${nameOf(t.autor_id)} · ${dt(t.created_at)}</div></a>`).join('')||'<p class="meta">Noch keine Themen.</p>'}</div>
+  <h3 style="margin-top:28px">Neues Thema</h3>
+  <form class="f" id="f-thema"><label>Titel<input name="titel" required minlength="3" maxlength="200"></label><label>Text<textarea name="inhalt" required></textarea></label><button class="btn p">Thema eröffnen</button></form>`;
+  $('#f-thema').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const {data,error}=await sb.from('forum_themen').insert({kategorie_id:+id,titel:f.get('titel'),inhalt:f.get('inhalt'),autor_id:me.id}).select('id').single();
+    if(error)return alert2(error);location.hash='#thema-'+data.id};
+}
+async function pThema(id){
+  const [{data:t,error},{data:bs}]=await Promise.all([
+    sb.from('forum_themen').select('*').eq('id',id).single(),
+    sb.from('forum_beitraege').select('*').eq('thema_id',id).order('created_at')]);err(error);
+  const del=(a,typ,i)=>(a===me.id||me.is_admin)?` · <button class="btn s" data-del="${typ}" data-id="${i}">Löschen</button>`:'';
+  $('#main').innerHTML=`<p><a href="#kat-${t.kategorie_id}">← zurück</a></p><h2>${esc(t.titel)}</h2>
+  <div class="post">${esc(t.inhalt)}</div><p class="meta">${nameOf(t.autor_id)} · ${dt(t.created_at)}${del(t.autor_id,'forum_themen',t.id)}</p>
+  <div class="list" style="margin-top:20px">${(bs||[]).map(b=>`<div><div class="post">${esc(b.inhalt)}</div><p class="meta">${nameOf(b.autor_id)} · ${dt(b.created_at)}${del(b.autor_id,'forum_beitraege',b.id)}</p></div>`).join('')}</div>
+  <form class="f" id="f-antwort" style="margin-top:16px"><label>Antworten<textarea name="inhalt" required></textarea></label><button class="btn p">Antwort senden</button></form>`;
+  $('#f-antwort').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('forum_beitraege').insert({thema_id:+id,inhalt:new FormData(e.target).get('inhalt'),autor_id:me.id});if(error)return alert2(error);route()};
+  $('#main').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}
+    const {error}=await sb.from(b.dataset.del).delete().eq('id',b.dataset.id);if(error)return alert2(error);
+    if(b.dataset.del==='forum_themen')location.hash='#kat-'+t.kategorie_id;else route()});
+}
+
+/* ---------- Räume ---------- */
+async function pRaeume(){
+  const {data,error}=await sb.from('raeume').select('*').order('sortierung');err(error);
+  $('#main').innerHTML=`<h2>Interne Räume</h2><div class="list">${data.map(r=>`<a class="item" href="#raum-${r.id}"><strong># ${esc(r.name)}</strong><div class="meta">${esc(r.beschreibung)}</div></a>`).join('')}</div>`;
+}
+function chatUI(titel,back){
+  $('#main').innerHTML=`<p><a href="${back}">← zurück</a></p><h2>${titel}</h2><div class="chat"><div class="log" id="log"></div><form id="f-chat"><input name="t" required maxlength="4000" placeholder="Nachricht schreiben …" autocomplete="off"><button class="btn p">Senden</button></form></div>`;
+}
+const bubble=(m,autor)=>`<div class="bub${autor===me.id?' me':''}"><div class="meta">${autor===me.id?'Du':nameOf(autor)} · ${dt(m.created_at)}</div>${esc(m.inhalt)}</div>`;
+function addBubbles(arr,key){const l=$('#log');if(!l)return;l.insertAdjacentHTML('beforeend',arr.map(m=>bubble(m,m[key])).join(''));l.scrollTop=l.scrollHeight}
+async function pRaum(id){
+  const [{data:r},{data:ms,error}]=await Promise.all([sb.from('raeume').select('*').eq('id',id).single(),
+    sb.from('raum_nachrichten').select('*').eq('raum_id',id).order('created_at',{ascending:false}).limit(200)]);err(error);
+  chatUI('# '+esc(r?.name),'#raeume'); addBubbles((ms||[]).reverse(),'autor_id');
+  rt=sb.channel('raum-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'raum_nachrichten',filter:'raum_id=eq.'+id},p=>addBubbles([p.new],'autor_id')).subscribe();
+  $('#f-chat').onsubmit=async e=>{e.preventDefault();const i=e.target.t;const v=i.value.trim();if(!v)return;i.value='';
+    const {error}=await sb.from('raum_nachrichten').insert({raum_id:+id,inhalt:v,autor_id:me.id});if(error){i.value=v;alert2(error)}};
+}
+
+/* ---------- Direktnachrichten ---------- */
+async function pDMs(){
+  const {data,error}=await sb.from('direktnachrichten').select('von,an,inhalt,created_at').order('created_at',{ascending:false}).limit(500);err(error);
+  const conv={};(data||[]).forEach(m=>{const o=m.von===me.id?m.an:m.von;if(!conv[o])conv[o]=m});
+  const others=Object.values(people).filter(p=>p.id!==me.id&&p.mitglied_status==='aktiv').sort((a,b)=>a.anzeigename.localeCompare(b.anzeigename));
+  $('#main').innerHTML=`<h2>Nachrichten</h2>
+  <form class="f" id="f-neu" style="margin-bottom:20px"><label>Neue Unterhaltung mit<select name="p" required><option value="">Mitglied wählen</option>${others.map(p=>`<option value="${p.id}">${esc(p.anzeigename)} (${esc(p.bundesland)})</option>`).join('')}</select></label><button class="btn p">Öffnen</button></form>
+  <div class="list">${Object.entries(conv).map(([o,m])=>`<a class="item" href="#dm-${o}"><strong>${nameOf(o)}</strong><div class="meta">${esc(m.inhalt.slice(0,90))} · ${dt(m.created_at)}</div></a>`).join('')||'<p class="meta">Noch keine Nachrichten.</p>'}</div>`;
+  $('#f-neu').onsubmit=e=>{e.preventDefault();const v=new FormData(e.target).get('p');if(v)location.hash='#dm-'+v};
+}
+async function pDM(other){
+  const {data,error}=await sb.from('direktnachrichten').select('*').or(`and(von.eq.${me.id},an.eq.${other}),and(von.eq.${other},an.eq.${me.id})`).order('created_at').limit(500);err(error);
+  chatUI('Unterhaltung mit '+nameOf(other),'#nachrichten'); addBubbles(data||[],'von');
+  rt=sb.channel('dm-'+me.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'direktnachrichten',filter:'an=eq.'+me.id},p=>{if(p.new.von===other)addBubbles([p.new],'von')}).subscribe();
+  $('#f-chat').onsubmit=async e=>{e.preventDefault();const i=e.target.t;const v=i.value.trim();if(!v)return;i.value='';
+    const {data:m,error}=await sb.from('direktnachrichten').insert({an:other,inhalt:v,von:me.id}).select().single();if(error){i.value=v;return alert2(error)}addBubbles([m],'von')};
+}
+
+/* ---------- Umfragen ---------- */
+async function pUmfragen(){
+  const [{data:us,error},{data:os},{data:mine}]=await Promise.all([
+    sb.from('umfragen').select('*').order('created_at',{ascending:false}),
+    sb.from('umfrage_optionen').select('*').order('id'),
+    sb.from('umfrage_stimmen').select('umfrage_id,option_id')]);err(error);
+  const voted={};(mine||[]).forEach(v=>voted[v.umfrage_id]=v.option_id);
+  const res={};await Promise.all(us.filter(u=>voted[u.id]||(u.endet_am&&new Date(u.endet_am)<new Date())).map(async u=>{const {data}=await sb.rpc('umfrage_ergebnis',{p_umfrage:u.id});res[u.id]=data||[]}));
+  const card=u=>{const o=(os||[]).filter(x=>x.umfrage_id===u.id);const ended=u.endet_am&&new Date(u.endet_am)<new Date();
+    let body;
+    if(res[u.id]){const tot=res[u.id].reduce((a,b)=>a+Number(b.stimmen),0)||0;
+      body=`<div class="pollopt">${o.map(x=>{const n=Number((res[u.id].find(r=>r.option_id===x.id)||{}).stimmen||0);const pc=tot?Math.round(n*100/tot):0;
+        return `<div class="bar" title="${n} Stimmen"><i style="width:${pc}%"></i><span><span>${voted[u.id]===x.id?'✓ ':''}${esc(x.text)}</span><span>${pc} %</span></span></div>`}).join('')}</div><div class="meta">${tot} Stimmen${ended?' · beendet':''}</div>`}
+    else body=`<div class="pollopt">${o.map(x=>`<button class="btn s" data-vote="${u.id}" data-opt="${x.id}" style="justify-content:flex-start">${esc(x.text)}</button>`).join('')}</div>`;
+    const canDel=u.autor_id===me.id||me.is_admin;
+    return `<div class="item"><strong>${esc(u.frage)}</strong>${u.nur_angestellte?'<span class="tag">nur Angestellte</span>':''}
+      ${u.beschreibung?`<p style="margin:.4em 0">${esc(u.beschreibung)}</p>`:''}${body}
+      <div class="meta">von ${nameOf(u.autor_id)} · ${dt(u.created_at)}${u.endet_am?' · endet '+dt(u.endet_am):''}${canDel?` · <button class="btn s" data-delu="${u.id}">Löschen</button>`:''}</div></div>`};
+  $('#main').innerHTML=`<div class="toolbar"><h2 style="margin:0">Umfragen</h2><button class="btn p s" id="b-neu">Neue Umfrage</button></div>
+  <form class="f hidden" id="f-umf" style="margin-bottom:24px;padding:16px;border:1px solid var(--line);border-radius:10px">
+    <label>Frage<input name="frage" required minlength="3" maxlength="300"></label>
+    <label>Beschreibung <small>optional</small><textarea name="beschreibung" style="min-height:70px"></textarea></label>
+    <label>Antwortmöglichkeiten <small>eine pro Zeile, mindestens zwei</small><textarea name="optionen" required>Ja
+Nein
+Enthaltung</textarea></label>
+    <div class="row2"><label>Endet am <small>optional</small><input type="date" name="endet"></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" name="na"> Nur angestellte Lehrkräfte stimmen ab</label></div>
+    <button class="btn p">Umfrage starten</button></form>
+  <div class="list">${us.map(card).join('')||'<p class="meta">Noch keine Umfragen.</p>'}</div>`;
+  $('#b-neu').onclick=()=>$('#f-umf').classList.toggle('hidden');
+  $('#f-umf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+    const ops=String(f.get('optionen')).split('\n').map(s=>s.trim()).filter(Boolean);
+    const end=f.get('endet')?new Date(f.get('endet')+'T23:59:59').toISOString():null;
+    const {error}=await sb.rpc('umfrage_erstellen',{p_frage:f.get('frage'),p_beschreibung:f.get('beschreibung'),p_endet_am:end,p_nur_angestellte:!!f.get('na'),p_optionen:ops});
+    if(error)return alert2(error);route()};
+  $('#main').querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{const {error}=await sb.rpc('abstimmen',{p_umfrage:+b.dataset.vote,p_option:+b.dataset.opt});if(error)return alert2(error);route()});
+  $('#main').querySelectorAll('[data-delu]').forEach(b=>b.onclick=async()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}
+    const {error}=await sb.from('umfragen').delete().eq('id',b.dataset.delu);if(error)return alert2(error);route()});
+}
+
+/* ---------- Mitglieder ---------- */
+async function pMitglieder(){
+  const ps=Object.values(people).filter(p=>p.mitglied_status==='aktiv').sort((a,b)=>a.anzeigename.localeCompare(b.anzeigename));
+  $('#main').innerHTML=`<h2>Mitglieder</h2><p class="meta">${ps.length} aktiv · ${ps.filter(p=>p.beschaeftigung==='angestellt').length} angestellt</p>
+  <label style="max-width:360px;margin-bottom:12px">Suchen<input id="q" placeholder="Name, Bundesland, Schulform"></label>
+  <div class="list" id="ml"></div>`;
+  const draw=()=>{const q=$('#q').value.toLowerCase();$('#ml').innerHTML=ps.filter(p=>[p.anzeigename,p.bundesland,p.schulform,p.funktion].join(' ').toLowerCase().includes(q)).map(p=>`<div class="item"><strong>${nameOf(p.id)}</strong><div class="meta">${esc(p.bundesland)}${p.schulform?' · '+esc(p.schulform):''}${p.befristet?' · befristet':''}</div>${p.bio?`<p style="margin:.4em 0 0">${esc(p.bio)}</p>`:''}${p.id!==me.id?`<p style="margin:.6em 0 0"><a class="btn s" href="#dm-${p.id}">Nachricht</a></p>`:''}</div>`).join('')};
+  $('#q').oninput=draw;draw();
+}
+
+/* ---------- Profil ---------- */
+async function pProfil(){
+  const p=me,q=priv||{};
+  $('#main').innerHTML=`<h2>Mein Profil</h2><p class="meta">Mitgliedsnummer ${p.mitgliedsnummer} · Status: ${esc(p.mitglied_status)}${p.funktion?' · Funktion: '+esc(p.funktion):''}</p>
+  <form class="f" id="f-prof">
+    <h3>Für Mitglieder sichtbar</h3>
+    <label>Anzeigename<input name="anzeigename" value="${esc(p.anzeigename)}" required minlength="2" maxlength="40"></label>
+    <div class="row2"><label>Bundesland<select name="bundesland">${opts(LAENDER,p.bundesland)}</select></label><label>Schulform<select name="schulform"><option value=""></option>${opts(SCHULFORMEN,p.schulform)}</select></label></div>
+    <div class="seg"><label><input type="radio" name="beschaeftigung" value="angestellt" ${p.beschaeftigung==='angestellt'?'checked':''}> angestellt</label><label><input type="radio" name="beschaeftigung" value="beamtet" ${p.beschaeftigung==='beamtet'?'checked':''} ${p.funktion?'disabled':''}> verbeamtet</label></div>
+    <label class="chk"><input type="checkbox" name="befristet" ${p.befristet?'checked':''}> befristeter Vertrag</label>
+    <label>Über mich <small>optional</small><textarea name="bio" maxlength="1000">${esc(p.bio)}</textarea></label>
+    <h3 style="margin-top:12px">Nur für dich und die Verwaltung</h3>
+    <div class="row2"><label>Vorname<input name="vorname" value="${esc(q.vorname)}" required></label><label>Nachname<input name="nachname" value="${esc(q.nachname)}" required></label></div>
+    <label>Straße<input name="strasse" value="${esc(q.strasse)}"></label>
+    <div class="row2"><label>PLZ<input name="plz" value="${esc(q.plz)}"></label><label>Ort<input name="ort" value="${esc(q.ort)}"></label></div>
+    <div class="row2"><label>Telefon<input name="telefon" value="${esc(q.telefon)}"></label><label>Entgeltgruppe<input name="entgeltgruppe" value="${esc(q.entgeltgruppe)}"></label></div>
+    <label>Schule<input name="schule" value="${esc(q.schule)}"></label>
+    <h3 style="margin-top:12px">Beitrag: ${Number(q.beitrag_eur||1).toFixed(2).replace('.',',')} € im Jahr</h3>
+    <p class="meta" style="margin:0">${q.beitrag_bezahlt_bis?'Bezahlt bis '+new Date(q.beitrag_bezahlt_bis).toLocaleDateString('de-DE'):'Noch nicht als bezahlt verbucht.'}</p>
+    <div class="seg"><label><input type="radio" name="zahlweise" value="ueberweisung" ${q.zahlweise!=='sepa'?'checked':''}> Überweisung</label><label><input type="radio" name="zahlweise" value="sepa" ${q.zahlweise==='sepa'?'checked':''}> SEPA-Lastschrift</label></div>
+    <div id="zw-ueb" class="msg ${q.zahlweise==='sepa'?'hidden':''}">Bitte überweise 1 € an: ${esc(VEREIN.name)}, IBAN ${esc(VEREIN.iban_verein)}, Verwendungszweck: BAL-${p.mitgliedsnummer} Beitrag</div>
+    <div id="zw-sepa" class="${q.zahlweise==='sepa'?'':'hidden'}" style="display:grid;gap:14px">
+      <div class="row2"><label>Kontoinhaber<input name="kontoinhaber" value="${esc(q.kontoinhaber)}"></label><label>IBAN<input name="iban" value="${esc(q.iban)}" autocomplete="off" placeholder="DE.."></label></div>
+      <p class="meta" style="margin:0">SEPA-Lastschriftmandat: Ich ermächtige den ${esc(VEREIN.name)} (Gläubiger-ID ${esc(VEREIN.glaeubiger_id)}), Zahlungen von meinem Konto mittels Lastschrift einzuziehen. Mandatsreferenz: BAL-${p.mitgliedsnummer}. Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. ${q.sepa_mandat_at?'Erteilt am '+dt(q.sepa_mandat_at)+'.':'Mit dem Speichern erteilst du das Mandat.'}</p>
+    </div>
+    <div id="prof-msg" class="msg hidden" role="status"></div>
+    <button class="btn p">Speichern</button>
+  </form>
+  <div style="margin-top:36px;padding:16px;border:1px solid var(--line);border-radius:10px">
+    <h3>Mitgliedschaft beenden und Daten löschen</h3>
+    <p class="meta">Dein Konto, dein Profil und alle deine Beiträge, Nachrichten und Meldungen werden sofort und endgültig gelöscht.</p>
+    <button class="btn" id="b-del">Konto löschen</button></div>`;
+  document.querySelectorAll('#f-prof [name=zahlweise]').forEach(r=>r.onchange=()=>{const s=$('#f-prof').zahlweise.value==='sepa';$('#zw-sepa').classList.toggle('hidden',!s);$('#zw-ueb').classList.toggle('hidden',s)});
+  $('#b-del').onclick=async()=>{const b=$('#b-del');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Endgültig löschen – sicher?';return}
+    const {error}=await sb.rpc('konto_loeschen');if(error)return alert2(error);await sb.auth.signOut();location.hash='#start'};
+  $('#f-prof').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const n=k=>(f.get(k)||'').trim()||null;
+    const r1=await sb.from('profiles').update({anzeigename:f.get('anzeigename'),bundesland:f.get('bundesland'),schulform:n('schulform'),beschaeftigung:f.get('beschaeftigung')||p.beschaeftigung,befristet:!!f.get('befristet'),bio:n('bio')}).eq('id',me.id);
+    const zw=f.get('zahlweise');const iban=(f.get('iban')||'').replace(/\s+/g,'').toUpperCase()||null;
+    if(zw==='sepa'&&(!iban||!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)||!n('kontoinhaber')))return say($('#prof-msg'),'Für die Lastschrift bitte Kontoinhaber und eine gültige IBAN angeben.');
+    const r2=await sb.from('mitglieder_privat').update({vorname:f.get('vorname'),nachname:f.get('nachname'),strasse:n('strasse'),plz:n('plz'),ort:n('ort'),telefon:n('telefon'),entgeltgruppe:n('entgeltgruppe'),schule:n('schule'),zahlweise:zw,iban:zw==='sepa'?iban:null,kontoinhaber:zw==='sepa'?n('kontoinhaber'):null,updated_at:new Date().toISOString()}).eq('id',me.id);
+    const e2=r1.error||r2.error; if(e2)return say($('#prof-msg'),'Fehler: '+e2.message); await loadMe(); route(); setTimeout(()=>{const m=$('#prof-msg');if(m)say(m,'Gespeichert.',true)},50)};
+}
+
+/* ---------- Verwaltung ---------- */
+async function pVerwaltung(){
+  if(!me.is_admin)return pUebersicht();
+  const [{data:ps,error},{data:pv}]=await Promise.all([sb.from('profiles').select('*').order('mitgliedsnummer'),sb.from('mitglieder_privat').select('*')]);err(error);
+  const P={};(pv||[]).forEach(x=>P[x.id]=x);
+  const offen=ps.filter(p=>p.mitglied_status==='beantragt');
+  $('#main').innerHTML=`<h2>Verwaltung</h2>
+  <h3>Offene Anträge (${offen.length})</h3>
+  <div class="list">${offen.map(p=>{const q=P[p.id]||{};return `<div class="item"><strong>${esc(q.vorname)} ${esc(q.nachname)}</strong> <span class="meta">(${esc(p.anzeigename)})</span>
+    <div class="meta">${esc(p.beschaeftigung)}${p.befristet?', befristet':''} · ${esc(p.bundesland)} · ${esc(p.schulform)} · ${esc(q.schule)} · ${esc(q.entgeltgruppe)}<br>${esc(q.strasse)} ${esc(q.plz)} ${esc(q.ort)} · ${esc(q.telefon)} · Einwilligung ${q.einwilligung_at?dt(q.einwilligung_at):'–'}</div>
+    <p style="display:flex;gap:8px;margin:.6em 0 0"><button class="btn s p" data-st="aktiv" data-id="${p.id}">Freischalten</button><button class="btn s" data-st="abgelehnt" data-id="${p.id}">Ablehnen</button></p></div>`}).join('')||'<p class="meta">Keine offenen Anträge.</p>'}</div>
+  <h3 style="margin-top:28px">Alle Mitglieder</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Nr.</th><th>Name</th><th>Beschäftigung</th><th>Status</th><th>Funktion</th><th>Beitrag bezahlt bis</th><th>Verwaltung</th></tr></thead><tbody>
+  ${ps.map(p=>{const q=P[p.id]||{};return `<tr><td>${p.mitgliedsnummer}</td><td>${esc(q.vorname)} ${esc(q.nachname)}<div class="meta">${esc(p.anzeigename)} · ${esc(p.bundesland)}</div></td><td>${esc(p.beschaeftigung)}</td>
+    <td><select data-stsel="${p.id}" style="min-width:130px">${['beantragt','aktiv','abgelehnt','ausgetreten'].map(s=>`<option${s===p.mitglied_status?' selected':''}>${s}</option>`).join('')}</select></td>
+    <td>${p.beschaeftigung==='angestellt'?`<input data-fn="${p.id}" value="${esc(p.funktion)}" placeholder="z. B. Vorsitz" style="min-width:150px">`:'<span class="meta">nur für Angestellte</span>'}</td>
+    <td><input type="date" data-bez="${p.id}" value="${q.beitrag_bezahlt_bis||''}" style="min-width:150px"><div class="meta">${q.zahlweise==='sepa'?'SEPA':'Überweisung'}</div></td>
+    <td><input type="checkbox" data-adm="${p.id}" ${p.is_admin?'checked':''} ${p.id===me.id?'disabled':''} style="width:22px;min-height:22px"></td></tr>`}).join('')}
+  </tbody></table></div><div id="adm-msg" class="msg hidden" role="status"></div>
+  <h3 style="margin-top:28px">Export</h3>
+  <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn s" id="x-sepa">SEPA-Lastschriften (CSV)</button><button class="btn s" id="x-all">Mitgliederliste (CSV)</button></p>
+  <p class="meta">Die SEPA-Datei enthält alle aktiven Mitglieder mit Mandat, deren Beitrag nicht über heute hinaus bezahlt ist. Sie lässt sich in die meisten Banking-Programme importieren.</p>`;
+  const csv=(rows,name)=>{const s='﻿'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove()};
+  const heute=new Date().toISOString().slice(0,10);
+  $('#x-sepa').onclick=()=>csv([['Name','IBAN','Betrag','Mandatsreferenz','Mandatsdatum','Verwendungszweck'],...ps.filter(p=>p.mitglied_status==='aktiv'&&P[p.id]?.zahlweise==='sepa'&&P[p.id]?.iban&&!(P[p.id].beitrag_bezahlt_bis>=heute)).map(p=>{const q=P[p.id];return [q.kontoinhaber,q.iban,String(q.beitrag_eur).replace('.',','),'BAL-'+p.mitgliedsnummer,q.sepa_mandat_at?.slice(0,10),'BAL Mitgliedsbeitrag '+new Date().getFullYear()]})],'bal-sepa-'+heute+'.csv');
+  $('#x-all').onclick=()=>csv([['Nr','Vorname','Nachname','Anzeigename','Bundesland','Schulform','Beschäftigung','befristet','Status','Funktion','Straße','PLZ','Ort','Telefon','Schule','Entgeltgruppe','Zahlweise','bezahlt bis','Einwilligung'],...ps.map(p=>{const q=P[p.id]||{};return [p.mitgliedsnummer,q.vorname,q.nachname,p.anzeigename,p.bundesland,p.schulform,p.beschaeftigung,p.befristet?'ja':'nein',p.mitglied_status,p.funktion,q.strasse,q.plz,q.ort,q.telefon,q.schule,q.entgeltgruppe,q.zahlweise,q.beitrag_bezahlt_bis,q.einwilligung_at]})],'bal-mitglieder-'+heute+'.csv');
+  $('#main').querySelectorAll('[data-bez]').forEach(i=>i.onchange=async()=>{const {error}=await sb.from('mitglieder_privat').update({beitrag_bezahlt_bis:i.value||null}).eq('id',i.dataset.bez);say($('#adm-msg'),error?'Fehler: '+error.message:'Gespeichert.',!error)});
+  const upd=async(id,o)=>{const {error}=await sb.from('profiles').update(o).eq('id',id);say($('#adm-msg'),error?'Fehler: '+error.message:'Gespeichert.',!error);if(!error){await loadMe()}};
+  $('#main').querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{await upd(b.dataset.id,{mitglied_status:b.dataset.st});route()});
+  $('#main').querySelectorAll('[data-stsel]').forEach(s=>s.onchange=()=>upd(s.dataset.stsel,{mitglied_status:s.value}));
+  $('#main').querySelectorAll('[data-fn]').forEach(i=>i.onchange=()=>upd(i.dataset.fn,{funktion:i.value.trim()||null}));
+  $('#main').querySelectorAll('[data-adm]').forEach(c=>c.onchange=()=>upd(c.dataset.adm,{is_admin:c.checked}));
+}
+
+function alert2(e){const m=$('#main');const d=document.createElement('div');d.className='msg';d.textContent='Fehler: '+(e.message||e);(m&&!$('#v-intern').classList.contains('hidden')?m:document.body).prepend(d);setTimeout(()=>d.remove(),6000)}
+
+/* ---------- Beitritt / Login ---------- */
+$('#f-join').onsubmit=async e=>{
+  e.preventDefault();const f=new FormData(e.target);const m=$('#join-msg');const g=k=>(f.get(k)||'').toString().trim();
+  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+  const {data,error}=await sb.auth.signUp({email:g('email'),password:f.get('passwort'),options:{emailRedirectTo:location.origin+location.pathname,data:{
+    vorname:g('vorname'),nachname:g('nachname'),anzeigename:g('anzeigename'),bundesland:g('bundesland'),schulform:g('schulform'),
+    beschaeftigung:f.get('beschaeftigung'),befristet:!!f.get('befristet'),entgeltgruppe:g('entgeltgruppe'),schule:g('schule'),
+    strasse:g('strasse'),plz:g('plz'),ort:g('ort'),telefon:g('telefon'),einwilligung:!!f.get('einwilligung')}}});
+  btn.disabled=false;
+  if(error)return say(m,'Das hat nicht geklappt: '+error.message);
+  e.target.reset();
+  if(data.session){await loadMe();location.hash='#intern'}
+  else say(m,'Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link, den wir dir geschickt haben.',true);
+};
+$('#f-login').onsubmit=async e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const {error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('passwort')});
+  if(error)return say($('#login-msg'),error.message==='Invalid login credentials'?'E-Mail oder Passwort ist falsch.':error.message);
+  await loadMe();location.hash='#intern';
+};
+$('#b-reset').onclick=async()=>{const em=$('#f-login').email.value;if(!em)return say($('#login-msg'),'Bitte zuerst deine E-Mail-Adresse eintragen.');
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+  say($('#login-msg'),error?error.message:'Wir haben dir einen Link zum Zurücksetzen geschickt.',!error)};
+$('#f-newpw').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:e.target.pw.value});
+  if(error)return say($('#login-msg'),error.message);e.target.classList.add('hidden');await loadMe();location.hash='#intern'};
+
+sb.auth.onAuthStateChange(async(ev)=>{
+  if(ev==='PASSWORD_RECOVERY'){location.hash='#anmelden';setTimeout(()=>$('#f-newpw').classList.remove('hidden'),50);return}
+  if(ev==='SIGNED_OUT'){me=null;priv=null;people={};route()}
+});
+addEventListener('hashchange',route);
+(async()=>{
+  const raw=location.hash;
+  await loadMe();
+  if(raw.includes('type=recovery')){history.replaceState(null,'',location.pathname+'#anmelden');route();$('#f-newpw').classList.remove('hidden');return}
+  if(raw.includes('access_token')){history.replaceState(null,'',location.pathname+(me?'#intern':'#anmelden'))}
+  route();
+})();
+}
+</script>
+</body>
+</html>

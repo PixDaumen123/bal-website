@@ -261,9 +261,9 @@ const VEREIN={
   iban_verein:'[IBAN des Vereinskontos]'
 };
 /* ===================================================================== */
-const SB_URL='https://uzkxfetnuoeodoefapph.supabase.co';
-const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6a3hmZXRudW9lb2RvZWZhcHBoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxMjI4MjgsImV4cCI6MjExMDY5ODgyOH0.bdE81jhkvM53I2BJH9zRyulfcbvN-VvHGXZntqhbWNs';
-const sb=window.supabase.createClient(SB_URL,SB_KEY);
+const SB_URL='https://ikjcmqlafpynogzirndz.supabase.co'; // Projekt A
+const SB_KEY='sb_publishable_nVLP1o5FMsxNcbouualJHg_wWLNJWiy';
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{db:{schema:'bal'}}); // App-Schema in Projekt A
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=s=>new Date(s).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
@@ -814,7 +814,7 @@ async function pRaum(id){
   const [{data:r},{data:ms,error}]=await Promise.all([sb.from('raeume').select('*').eq('id',id).single(),
     sb.from('raum_nachrichten').select('*').eq('raum_id',id).order('created_at',{ascending:false}).limit(200)]);err(error);
   chatUI('# '+esc(r?.name),'#raeume'); addBubbles((ms||[]).reverse(),'autor_id');
-  rt=sb.channel('raum-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'raum_nachrichten',filter:'raum_id=eq.'+id},p=>addBubbles([p.new],'autor_id')).subscribe();
+  rt=sb.channel('raum-'+id).on('postgres_changes',{event:'INSERT',schema:'bal',table:'raum_nachrichten',filter:'raum_id=eq.'+id},p=>addBubbles([p.new],'autor_id')).subscribe();
   $('#f-chat').onsubmit=async e=>{e.preventDefault();const i=e.target.t;const v=i.value.trim();if(!v)return;i.value='';
     const {error}=await sb.from('raum_nachrichten').insert({raum_id:+id,inhalt:v,autor_id:me.id});if(error){i.value=v;alert2(error)}};
 }
@@ -832,7 +832,7 @@ async function pDMs(){
 async function pDM(other){
   const {data,error}=await sb.from('direktnachrichten').select('*').or(`and(von.eq.${me.id},an.eq.${other}),and(von.eq.${other},an.eq.${me.id})`).order('created_at').limit(500);err(error);
   chatUI('Unterhaltung mit '+nameOf(other),'#nachrichten'); addBubbles(data||[],'von');
-  rt=sb.channel('dm-'+me.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'direktnachrichten',filter:'an=eq.'+me.id},p=>{if(p.new.von===other)addBubbles([p.new],'von')}).subscribe();
+  rt=sb.channel('dm-'+me.id).on('postgres_changes',{event:'INSERT',schema:'bal',table:'direktnachrichten',filter:'an=eq.'+me.id},p=>{if(p.new.von===other)addBubbles([p.new],'von')}).subscribe();
   $('#f-chat').onsubmit=async e=>{e.preventDefault();const i=e.target.t;const v=i.value.trim();if(!v)return;i.value='';
     const {data:m,error}=await sb.from('direktnachrichten').insert({an:other,inhalt:v,von:me.id}).select().single();if(error){i.value=v;return alert2(error)}addBubbles([m],'von')};
 }
@@ -974,7 +974,7 @@ $('#f-join').onsubmit=async e=>{
   e.preventDefault();const f=new FormData(e.target);const m=$('#join-msg');const g=k=>(f.get(k)||'').toString().trim();
   if(nickHatName(g('anzeigename'),g('vorname'),g('nachname')))return say(m,'Bitte wähle einen Nickname ohne deinen echten Vor- oder Nachnamen – im Forum soll dich niemand erkennen.');
   const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
-  const {data,error}=await sb.auth.signUp({email:g('email'),password:f.get('passwort'),options:{emailRedirectTo:location.origin+location.pathname,data:{
+  const {data,error}=await sb.auth.signUp({email:g('email'),password:f.get('passwort'),options:{emailRedirectTo:location.origin+location.pathname,data:{app:'bal',
     vorname:g('vorname'),nachname:g('nachname'),anzeigename:g('anzeigename'),bundesland:g('bundesland'),schulform:g('schulform'),
     beschaeftigung:f.get('beschaeftigung'),befristet:!!f.get('befristet'),entgeltgruppe:g('entgeltgruppe'),schule:g('schule'),
     strasse:g('strasse'),plz:g('plz'),ort:g('ort'),telefon:g('telefon'),einwilligung:!!f.get('einwilligung')}}});

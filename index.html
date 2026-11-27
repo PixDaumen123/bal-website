@@ -85,12 +85,40 @@ a.item:hover{border-color:var(--red)}
 .bub.me{align-self:flex-end;background:var(--red);color:#fff}.bub.me .meta{color:#ffd6dc}
 .bar{height:26px;border-radius:6px;background:var(--card);overflow:hidden;position:relative}
 .bar i{display:block;height:100%;background:var(--red)}
-.bar span{position:absolute;inset:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;mix-blend-mode:normal}
+.bar.thin{height:10px;margin-top:6px}
+.bar>span{position:absolute;inset:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;mix-blend-mode:normal}
 .pollopt{display:grid;gap:6px;margin:10px 0}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side a{flex:none}.side .who{display:none}}
+.side .grp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:14px 12px 2px}
+.tag.bl{background:light-dark(#eaf0fb,#1a2433);border-color:light-dark(#c8d5ee,#2c3a52)}
+.tag.adm{background:#ffb703;color:#101820;border-color:#ffb703}
+.erg{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;color:#fff;background:#4a5a6a;vertical-align:middle}
+.erg.ok{background:var(--ok)}.erg.bad{background:var(--red)}.erg.mid{background:#a8670a}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:14px 0 18px}
+.card{padding:16px;border:1px solid var(--line);border-radius:10px;margin:0 0 20px}
+fieldset.card{display:grid;gap:12px}fieldset.card legend{font-weight:800;padding:0 6px}
+.hl{border-color:var(--red)!important;box-shadow:0 0 0 3px light-dark(#f6c9d0,#5a1520)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chips button{min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cite{font-weight:800;color:var(--red2);font-size:11px;padding:0 1px}
+.bub .src{white-space:normal;margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+.bub .src ol{margin:4px 0 0;padding-left:22px;display:grid;gap:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.tiles a{display:block;padding:14px 16px;border-radius:10px;border:1px solid var(--line);border-top:4px solid var(--red);color:var(--ink);text-decoration:none}
+.tiles a:hover{border-color:var(--red)}.tiles b{display:block;font-size:26px;font-weight:900;line-height:1.1}
+.prio{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.prio .rank{font-weight:900;font-size:26px;line-height:1;color:var(--red2);min-width:1.4em}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:22px;font-weight:900;cursor:pointer}
+.stepper button[disabled]{opacity:.35;cursor:not-allowed}
+.stepper output{min-width:1.6em;text-align:center;font-weight:900;font-size:22px}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--red)}.dots i.off{background:var(--line)}
+.sticky{position:sticky;top:66px;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side a{flex:none}.side .who,.side .grp{display:none}.sticky{top:0}}
+@media(max-width:560px){.prio{grid-template-columns:auto minmax(0,1fr)}.prio .stepper{grid-column:1/-1;justify-content:flex-end}}
 @media(prefers-reduced-motion:no-preference){.hero svg .sign{animation:lift 3s ease-in-out infinite alternate;transform-origin:50% 100%}.hero svg .sign2{animation-delay:-1.5s}}
 @keyframes lift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 </style>
@@ -133,7 +161,7 @@ a.item:hover{border-color:var(--red)}
       <div class="pt"><h3>Rechte einklagen statt verhandeln</h3><p>Wir sammeln Fälle, bündeln sie zu Musterverfahren und ziehen vor die Arbeitsgerichte – Befristung, Eingruppierung, Arbeitszeit, Gleichbehandlung.</p></div>
       <div class="pt"><h3>Von Angestellten geführt</h3><p>Ämter und Funktionen übernehmen ausschließlich angestellte Lehrkräfte. Wer betroffen ist, entscheidet.</p></div>
       <div class="pt"><h3>Offen für Beamte</h3><p>Beamtete Lehrkräfte können Mitglied werden und mitdiskutieren. Was wir für Angestellte erstreiten, verbessert die Schule für alle.</p></div>
-      <div class="pt"><h3>Modern und schnell</h3><p>Forum, interne Räume, Umfragen, eine Klärungsliste mit Fällen und ein KI-Assistent, der die häufigsten Fragen zu Vertrag und Rechten sofort beantwortet.</p></div>
+      <div class="pt"><h3>Modern und schnell</h3><p>Forum mit Nicknames, eine Bibliothek mit GEW-Broschüren, eine Sammlung von Urteilen und Klagen, Abstimmungen über unsere Klage-Prioritäten und ein KI-Assistent, der mit Quellenangabe antwortet.</p></div>
       <div class="pt"><h3>Bundesweit</h3><p>Angestellte Lehrkräfte gibt es in allen 16 Ländern. Wir vernetzen sie – jedes Land, jede Schulform.</p></div>
       <div class="pt"><h3>Keine Nachteile für Frühe</h3><p>Wer früh dabei ist, trägt das Risiko des Anfangs. Darum zahlt am Anfang jede und jeder nur 1 €.</p></div>
     </div>
@@ -163,7 +191,7 @@ a.item:hover{border-color:var(--red)}
   <p style="max-width:40em;color:var(--mut)">Nach der Anmeldung prüfen wir kurz deinen Antrag und schalten dich dann frei. So bleibt der Mitgliederbereich unter uns.</p>
   <form class="f" id="f-join" autocomplete="on">
     <div class="row2"><label>Vorname<input name="vorname" required autocomplete="given-name"></label><label>Nachname<input name="nachname" required autocomplete="family-name"></label></div>
-    <label>Anzeigename im Forum <small>So sehen dich andere Mitglieder, z. B. „Lena aus Kassel“</small><input name="anzeigename" required minlength="2" maxlength="40"></label>
+    <label>Nickname <small>So sehen dich andere Mitglieder im Forum – bitte nicht dein echter Name, z. B. „Tafelheldin“. Dein Bundesland wird als Tag angezeigt.</small><input name="anzeigename" required minlength="2" maxlength="40" autocomplete="nickname"></label>
     <div class="row2"><label>E-Mail<input type="email" name="email" required autocomplete="email"></label><label>Passwort <small>mind. 10 Zeichen</small><input type="password" name="passwort" required minlength="10" autocomplete="new-password"></label></div>
     <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:600;margin-bottom:6px">Beschäftigung</legend>
       <div class="seg"><label><input type="radio" name="beschaeftigung" value="angestellt" checked> angestellt</label><label><input type="radio" name="beschaeftigung" value="beamtet"> verbeamtet</label></div>
@@ -200,7 +228,8 @@ a.item:hover{border-color:var(--red)}
   <h2>Datenschutz</h2>
   <p><strong>Entwurf – vor dem Start rechtlich prüfen lassen.</strong></p>
   <p>Verantwortlich: <span id="ds-verantwortlich"></span>. Wir verarbeiten die im Beitrittsformular angegebenen Daten zur Mitgliederverwaltung, zur Kommunikation im Mitgliederbereich und zur Durchsetzung von Mitgliederrechten. Die Gewerkschaftszugehörigkeit ist eine besondere Kategorie personenbezogener Daten (Art. 9 DSGVO); Rechtsgrundlage ist deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO) bzw. Art. 9 Abs. 2 lit. d DSGVO.</p>
-  <p>Speicherort: Server der Supabase Inc. in Frankfurt am Main (EU). Adresse, Schule, Telefon und Klarname sehen nur Personen mit Verwaltungsrechten. Andere Mitglieder sehen Anzeigename, Bundesland, Schulform und Beschäftigungsart.</p>
+  <p>Speicherort: Server der Supabase Inc. in Frankfurt am Main (EU). Adresse, Schule, Telefon und Klarname sehen nur Personen mit Verwaltungsrechten. Andere Mitglieder sehen deinen Nickname, dein Bundesland (als Tag), Schulform und Beschäftigungsart. Die Zuordnung von Nickname zu Person ist nur für die Verwaltung sichtbar.</p>
+  <p>KI-Assistent: Ist der KI-Modus aktiv, wird deine Frage ohne Namen und ohne Kontaktdaten zusammen mit passenden Auszügen aus unserer Bibliothek an Anthropic PBC (USA) zur Beantwortung übermittelt.</p>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerruf der Einwilligung sowie das Beschwerderecht bei einer Aufsichtsbehörde.</p>
 </div></div></section>
 
@@ -247,10 +276,27 @@ $('#impressum-text').innerHTML=`<p>Angaben nach § 5 DDG</p><p><strong>${esc(VER
 $('#ds-verantwortlich').textContent=VEREIN.name+', '+VEREIN.anschrift+', '+VEREIN.email;
 const STATUS={offen:'offen',in_pruefung:'in Prüfung',gutachten:'Rechtsgutachten',musterklage:'Musterklage',erledigt:'erledigt'};
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const ERG={gewonnen:['für die Lehrkraft','ok'],verloren:['gegen die Lehrkraft','bad'],teilweise:['teilweise erfolgreich','mid'],vergleich:['Vergleich','mid'],offen:['läuft noch',''],grundsatz:['Grundsatzentscheidung','']};
+const ergTag=e=>`<span class="erg ${ERG[e]?.[1]||''}">${esc(ERG[e]?.[0]||e)}</span>`;
+const INSTANZ={ArbG:'Arbeitsgericht',LAG:'Landesarbeitsgericht',BAG:'Bundesarbeitsgericht',EuGH:'Europäischer Gerichtshof',BVerfG:'Bundesverfassungsgericht',Sonstige:'Sonstige'};
+const URT_ARTEN=['Urteil','Beschluss','Vergleich','Klage (laufend)','Klage (beendet)'];
+const URT_THEMEN=['Klassenfahrt','Arbeitszeit','Befristung','Eingruppierung','Teilzeit & Mehrarbeit','Entgelt','Gleichbehandlung','Kündigung','Sonstiges'];
+const BIB_KAT=['Tarif & Entgelt','Eingruppierung','Arbeitszeit','Befristung','Klassenfahrt','Teilzeit & Mehrarbeit','Gesundheit & Schutz','Allgemein'];
+const BIB_ARTEN=['Broschüre','Ratgeber','Webseite','Artikel','Tabelle','Tarifvertrag / Gesetz','Gutachten','Anlage','Sonstiges'];
+const BIB_HG=['GEW','GEW Hessen','ver.di','dbb','TdL','Hessisches Kultusministerium','BAL','Sonstige'];
+const blTag=bl=>bl?`<span class="tag bl" title="Bundesland">${esc(bl)}</span>`:'';
+const datum=d=>d?new Date(d+'T12:00:00').toLocaleDateString('de-DE'):'';
+const go=h=>{if(location.hash===h)route();else location.hash=h};
+const nickHatName=(nick,vor,nach)=>{const n=String(nick||'').toLowerCase(),N=String(nach||'').trim().toLowerCase(),V=String(vor||'').trim().toLowerCase();
+  if(N.length>=3&&n.includes(N))return true;
+  if(V.length>=2&&new RegExp('(^|[^a-zäöüß])'+V.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-zäöüß]|$)').test(n))return true;
+  return false};
 
-let me=null, priv=null, people={}, rt=null;
+let me=null, priv=null, people={}, realNames={}, rt=null;
 const say=(el,t,ok)=>{el.textContent=t;el.classList.remove('hidden');el.classList.toggle('ok',!!ok)};
-const nameOf=id=>{const p=people[id];if(!p)return 'Mitglied';return esc(p.anzeigename)+(p.funktion?`<span class="tag f">${esc(p.funktion)}</span>`:'')+(p.beschaeftigung==='beamtet'?'<span class="tag">verbeamtet</span>':'')};
+const nameOf=id=>{const p=people[id];if(!p)return 'Mitglied';const r=realNames[id];
+  return esc(p.anzeigename)+(p.funktion?`<span class="tag f">${esc(p.funktion)}</span>`:'')+blTag(p.bundesland)+(p.beschaeftigung==='beamtet'?'<span class="tag">verbeamtet</span>':'')
+    +(r?`<span class="tag adm" title="Klarname – nur für die Verwaltung sichtbar">👁 ${esc(r)}</span>`:'')};
 
 function topnav(){
   $('#topnav').innerHTML = me
@@ -270,6 +316,9 @@ async function loadMe(){
   if(me&&me.mitglied_status==='aktiv'){
     const {data}=await sb.from('profiles').select('id,anzeigename,bundesland,schulform,beschaeftigung,befristet,funktion,is_admin,mitglied_status,bio,mitgliedsnummer');
     people={};(data||[]).forEach(x=>people[x.id]=x);
+    realNames={};
+    if(me.is_admin){const {data:pv}=await sb.from('mitglieder_privat').select('id,vorname,nachname');
+      (pv||[]).forEach(x=>realNames[x.id]=[x.vorname,x.nachname].filter(Boolean).join(' '))}
   }
 }
 
@@ -289,16 +338,21 @@ async function route(){
   renderSide(h);
   if(me.mitglied_status!=='aktiv'){ return renderPending() }
   const [page,arg]=h.split(/-(.+)/);
-  const fn={klaerung:pKlaerung,frage:pFrage,wissen:pWissen,assistent:pAssistent,intern:pUebersicht,forum:pForum,kat:pKategorie,thema:pThema,raeume:pRaeume,raum:pRaum,nachrichten:pDMs,dm:pDM,umfragen:pUmfragen,mitglieder:pMitglieder,profil:pProfil,verwaltung:pVerwaltung}[page]||pUebersicht;
+  const fn={klaerung:pKlaerung,frage:pFrage,wissen:pWissen,assistent:pAssistent,bibliothek:pBibliothek,urteile:pUrteile,urteil:pUrteil,prioritaeten:pPrio,intern:pUebersicht,forum:pForum,kat:pKategorie,thema:pThema,raeume:pRaeume,raum:pRaum,nachrichten:pDMs,dm:pDM,umfragen:pUmfragen,mitglieder:pMitglieder,profil:pProfil,verwaltung:pVerwaltung}[page]||pUebersicht;
   $('#main').innerHTML='<p class="meta">Lädt …</p>';
   try{await fn(arg)}catch(e){$('#main').innerHTML=`<div class="msg">Fehler: ${esc(e.message||e)}</div>`}
 }
 function renderSide(h){
   const p=h.split('-')[0];
-  const L=[['intern','Übersicht'],['klaerung','Klärungsliste',['frage']],['assistent','KI-Assistent'],['wissen','Wissen'],['forum','Forum',['kat','thema']],['raeume','Räume',['raum']],['nachrichten','Nachrichten',['dm']],['umfragen','Umfragen'],['mitglieder','Mitglieder'],['profil','Mein Profil']];
-  if(me?.is_admin&&me.mitglied_status==='aktiv') L.push(['verwaltung','Verwaltung']);
-  $('#side').innerHTML=(me.mitglied_status==='aktiv'?L:[['profil','Mein Profil']]).map(([k,t,al])=>`<a href="#${k}" class="${p===k||(al||[]).includes(p)?'on':''}">${t}</a>`).join('')
-    +`<div class="who">${esc(me.anzeigename)}<br>Nr. ${me.mitgliedsnummer}</div>`;
+  const G=[[null,[['intern','Übersicht']]],
+    ['Recht & Wissen',[['assistent','KI-Assistent'],['bibliothek','Bibliothek'],['urteile','Urteile & Klagen',['urteil']],['wissen','Wissen']]],
+    ['Mitbestimmen',[['klaerung','Klärungsliste',['frage']],['prioritaeten','Prioritäten'],['umfragen','Umfragen']]],
+    ['Austausch',[['forum','Forum',['kat','thema']],['raeume','Räume',['raum']],['nachrichten','Nachrichten',['dm']],['mitglieder','Mitglieder']]],
+    [null,[['profil','Mein Profil']]]];
+  if(me?.is_admin&&me.mitglied_status==='aktiv') G[G.length-1][1].push(['verwaltung','Verwaltung']);
+  const a=([k,t,al])=>`<a href="#${k}" class="${p===k||(al||[]).includes(p)?'on':''}">${t}</a>`;
+  $('#side').innerHTML=(me.mitglied_status==='aktiv'?G.map(([g,L])=>(g?`<div class="grp">${g}</div>`:'')+L.map(a).join('')).join(''):a(['profil','Mein Profil']))
+    +`<div class="who">${esc(me.anzeigename)}${blTag(me.bundesland)}<br>Nr. ${me.mitgliedsnummer}</div>`;
 }
 function renderPending(){
   const st=me.mitglied_status;
@@ -309,15 +363,25 @@ const err=e=>{if(e)throw e};
 
 /* ---------- Übersicht ---------- */
 async function pUebersicht(){
-  const [{data:th},{data:um},{data:kf},{data:kz}]=await Promise.all([
+  const [{data:th},{data:um},{data:kf},{data:kz},{count:nb},{count:nu},{data:pm}]=await Promise.all([
     sb.from('forum_themen').select('id,titel,autor_id,created_at').order('created_at',{ascending:false}).limit(5),
     sb.from('umfragen').select('id,frage,created_at').order('created_at',{ascending:false}).limit(3),
     sb.from('klaerungsfragen').select('id,titel,status').neq('status','erledigt').order('prioritaet').limit(3),
-    sb.rpc('klaerung_zahlen')]);
+    sb.rpc('klaerung_zahlen'),
+    sb.from('bibliothek').select('id',{count:'exact',head:true}),
+    sb.from('urteile').select('id',{count:'exact',head:true}),
+    sb.from('prio_stimmen').select('punkte,klaerungsfragen(status)')]);
   const Z={};(kz||[]).forEach(z=>Z[z.frage_id]=z);
   const n=Object.values(people).filter(p=>p.mitglied_status==='aktiv').length;
+  const frei=10-(pm||[]).filter(x=>x.klaerungsfragen?.status!=='erledigt').reduce((s,x)=>s+x.punkte,0);
   $('#main').innerHTML=`<h2>Hallo ${esc(me.anzeigename)}</h2>
   <p class="meta">${n} aktive Mitglieder · ${me.beschaeftigung==='angestellt'?'angestellt':'verbeamtet'}${me.funktion?' · '+esc(me.funktion):''}</p>
+  <div class="tiles">
+    <a href="#assistent"><b>KI</b>Frage stellen – Antwort mit Quellen</a>
+    <a href="#bibliothek"><b>${nb??'–'}</b>Broschüren &amp; Infos in der Bibliothek</a>
+    <a href="#urteile"><b>${nu??'–'}</b>Urteile &amp; Klagen</a>
+    <a href="#prioritaeten"><b>${Math.max(0,frei)}</b>von 10 Prioritäts-Punkten noch frei</a>
+  </div>
   <h3 style="margin-top:24px">Oben auf der Klärungsliste</h3><div class="list">${(kf||[]).map((f,i)=>`<a class="item" href="#frage-${f.id}"><strong>${i+1}. ${esc(f.titel)}</strong><div class="meta">${STATUS[f.status]} · ${Z[f.id]?.betroffen||0} betroffen</div></a>`).join('')}</div>
   <p><a class="btn s" href="#assistent">Frage an den KI-Assistenten</a></p>
   <h3 style="margin-top:24px">Neu im Forum</h3><div class="list">${(th||[]).map(t=>`<a class="item" href="#thema-${t.id}"><strong>${esc(t.titel)}</strong><div class="meta">${nameOf(t.autor_id)} · ${dt(t.created_at)}</div></a>`).join('')||'<p class="meta">Noch keine Themen – eröffne das erste!</p>'}</div>
@@ -338,7 +402,7 @@ async function pKlaerung(){
     <div class="meta" style="margin-top:4px">${esc(f.kurz)}</div>
     <div class="meta" style="margin-top:4px"><strong>${Z[f.id]?.betroffen||0}</strong> betroffen · <strong>${Z[f.id]?.klagebereit||0}</strong> klagebereit</div></span></a>`;
   $('#main').innerHTML=`<div class="toolbar"><h2 style="margin:0">Zu klärende Fragen</h2><button class="btn p s" id="b-vor">Frage vorschlagen</button></div>
-  <p class="meta">Die Liste ist nach Priorität geordnet. Melde dich bei jeder Frage, die dich betrifft – je mehr Fälle, desto stärker das Musterverfahren.</p>
+  <p class="meta">Die Liste ist nach Priorität geordnet. Melde dich bei jeder Frage, die dich betrifft – je mehr Fälle, desto stärker das Musterverfahren. Welche Themen zuerst vor Gericht sollen, entscheiden alle Mitglieder unter <a href="#prioritaeten">Prioritäten</a>.</p>
   <form class="f hidden" id="f-vor" style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:10px">
     <label>Titel<input name="titel" required minlength="5" maxlength="200" placeholder="z. B. Konferenzen außerhalb der Arbeitszeit bei Teilzeit"></label>
     <label>Worum geht es? <small>kurz, max. 600 Zeichen</small><textarea name="kurz" required maxlength="600" style="min-height:80px"></textarea></label>
@@ -380,7 +444,7 @@ async function pFrage(id){
       <label>Ziel<textarea name="ziel">${esc(f.ziel)}</textarea></label>
       <button class="btn p">Speichern</button></form>
     <h3 style="margin-top:20px">Meldungen (${(bs||[]).length})</h3>
-    <div class="list">${(bs||[]).map(b=>`<div class="item"><strong>${nameOf(b.mitglied_id)}</strong>${b.klagebereit?'<span class="tag f">klagebereit</span>':''}<div class="meta">${dt(b.created_at)} · ${esc(people[b.mitglied_id]?.bundesland)}</div>${b.schilderung?`<p style="white-space:pre-wrap;margin:.5em 0 0">${esc(b.schilderung)}</p>`:''}</div>`).join('')||'<p class="meta">Noch keine Meldungen.</p>'}</div>
+    <div class="list">${(bs||[]).map(b=>`<div class="item"><strong>${nameOf(b.mitglied_id)}</strong>${b.klagebereit?'<span class="tag f">klagebereit</span>':''}<div class="meta">${dt(b.created_at)}</div>${b.schilderung?`<p style="white-space:pre-wrap;margin:.5em 0 0">${esc(b.schilderung)}</p>`:''}</div>`).join('')||'<p class="meta">Noch keine Meldungen.</p>'}</div>
   </details>`:''}
   <h3 style="margin-top:28px">Diskussion</h3>
   <div class="list">${(ks||[]).map(k=>`<div><div class="post">${esc(k.inhalt)}</div><p class="meta">${nameOf(k.autor_id)} · ${dt(k.created_at)}</p></div>`).join('')||'<p class="meta">Noch keine Beiträge.</p>'}</div>
@@ -420,38 +484,58 @@ async function pWissen(){
 
 /* ---------- KI-Assistent ---------- */
 let kiVerlauf=[];
+const zitate=(html,q)=>html.replace(/\[(\d{1,2})\]/g,(m,n)=>{const s=(q||[]).find(x=>x.nr==n);return s?`<sup class="cite" title="${esc(s.titel)}">[${n}]</sup>`:m});
+const quellenHtml=q=>!q||!q.length?'':`<div class="src"><strong>Quellen</strong><ol>${q.map(s=>`<li value="${+s.nr}">${s.link?`<a href="${esc(s.link)}">${esc(s.titel)}</a>`:esc(s.titel)} <span class="tag">${esc(s.art||s.typ)}</span><div class="meta">${esc(s.quelle)}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">Original öffnen ↗</a>`:''}</div></li>`).join('')}</ol></div>`;
 async function pAssistent(){
-  $('#main').innerHTML=`<h2>KI-Assistent</h2><p class="meta">Stell deine Frage zu Vertrag, Arbeitszeit, Klassenfahrt, Befristung oder Entgelt. Antworten beruhen auf unserer Wissenssammlung und der Klärungsliste – keine Rechtsberatung im Einzelfall.</p>
-  <div class="chat"><div class="log" id="log"></div><form id="f-ki"><input name="t" required maxlength="2000" placeholder="z. B. Muss ich auf der Klassenfahrt auf Reisekosten verzichten?" autocomplete="off"><button class="btn p">Fragen</button></form></div>
-  <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${['Gilt das Arbeitszeitgesetz auf Klassenfahrten?','Ich bin Teilzeit – bekomme ich mehr für die Klassenfahrt?','Welche Frist gilt für meine Ansprüche?'].map(q=>`<button class="btn s" data-q="${esc(q)}">${esc(q)}</button>`).join('')}<button class="btn s" id="b-kineu">Neues Gespräch</button></p>`;
+  const {data:st}=await sb.rpc('ki_statistik');
+  $('#main').innerHTML=`<h2>KI-Assistent</h2><p class="meta">Stell deine Frage zu Vertrag, Arbeitszeit, Klassenfahrt, Befristung oder Entgelt. Der Assistent antwortet aus unserer Bibliothek, den Urteilen, dem Wissen und der Klärungsliste – und zeigt dir zu jeder Aussage die Quelle. Keine Rechtsberatung im Einzelfall.</p>
+  ${st?`<p class="meta" style="margin-top:-4px">Die KI kennt derzeit: <strong>${st.dokumente}</strong> Dokumente der Bibliothek${st.abschnitte?` (davon ${st.abschnitte} Volltext-Abschnitte)`:''} · <strong>${st.urteile}</strong> Urteile &amp; Klagen · <strong>${st.wissen}</strong> Wissenseinträge · <strong>${st.klaerung}</strong> Klärungsfragen${istFunktion()?' · <a href="#bibliothek">Neues Material einspeisen</a>':''}</p>`:''}
+  <div class="chat"><div class="log" id="log"></div><form id="f-ki"><input name="t" required maxlength="2000" placeholder="z. B. Muss ich auf der Klassenfahrt auf Reisekosten verzichten?" autocomplete="off" aria-label="Deine Frage"><button class="btn p">Fragen</button></form></div>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${['Muss ich auf der Klassenfahrt auf Reisekosten verzichten?','Ich bin Teilzeit – bekomme ich mehr für die Klassenfahrt?','Ab wann ist eine Kettenbefristung missbräuchlich?','Muss meine Arbeitszeit erfasst werden?'].map(q=>`<button class="btn s" data-q="${esc(q)}">${esc(q)}</button>`).join('')}<button class="btn s" id="b-kineu">Neues Gespräch</button></p>`;
   const log=$('#log');
-  const add=(role,text)=>{log.insertAdjacentHTML('beforeend',`<div class="bub${role==='user'?' me':''}"><div class="meta">${role==='user'?'Du':'Assistent'}</div>${md(text)}</div>`);log.scrollTop=log.scrollHeight};
-  kiVerlauf.forEach(m=>add(m.role,m.content));
-  if(!kiVerlauf.length)add('assistant','Hallo! Ich beantworte Fragen rund um deine Rechte als angestellte Lehrkraft. Was möchtest du wissen?');
-  const frag=async q=>{add('user',q);const wait=document.createElement('div');wait.className='bub';wait.textContent='… denkt nach';log.append(wait);log.scrollTop=log.scrollHeight;
-    const {data,error}=await sb.functions.invoke('assistent',{body:{frage:q,verlauf:kiVerlauf}});wait.remove();
+  const add=(role,text,q)=>{log.insertAdjacentHTML('beforeend',`<div class="bub${role==='user'?' me':''}"><div class="meta">${role==='user'?'Du':'Assistent'}</div>${role==='user'?esc(text):zitate(md(text),q)}${role==='user'?'':quellenHtml(q)}</div>`);log.scrollTop=log.scrollHeight};
+  kiVerlauf.forEach(m=>add(m.role,m.content,m.quellen));
+  if(!kiVerlauf.length)add('assistant','Hallo! Ich beantworte Fragen rund um deine Rechte als angestellte Lehrkraft – mit Quellenangabe. Was möchtest du wissen?');
+  const frag=async q=>{add('user',q);const wait=document.createElement('div');wait.className='bub';wait.textContent='… sucht in den Quellen';log.append(wait);log.scrollTop=log.scrollHeight;
+    const {data,error}=await sb.functions.invoke('assistent',{body:{frage:q,verlauf:kiVerlauf.map(({role,content})=>({role,content}))}});wait.remove();
     let msg=data?.antwort;
     if(error){try{const j=await error.context.json();msg='⚠ '+(j.error||error.message)}catch(_){msg='⚠ '+error.message}}
-    if(data?.modus==='wissen')msg+='\n\n(Antwort aus der Wissenssammlung – der KI-Modus ist noch nicht aktiviert.)';
-    add('assistant',msg);if(!error){kiVerlauf.push({role:'user',content:q},{role:'assistant',content:data.antwort});kiVerlauf=kiVerlauf.slice(-12)}};
+    if(data?.modus==='wissen')msg+='\n\n(Auszüge aus unseren Quellen – der KI-Modus mit ausformulierter Antwort ist noch nicht aktiviert.)';
+    add('assistant',msg,data?.quellen);if(!error){kiVerlauf.push({role:'user',content:q},{role:'assistant',content:data.antwort,quellen:data.quellen||[]});kiVerlauf=kiVerlauf.slice(-12)}};
   $('#f-ki').onsubmit=e=>{e.preventDefault();const v=e.target.t.value.trim();if(!v)return;e.target.t.value='';frag(v)};
   $('#main').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>frag(b.dataset.q));
   $('#b-kineu').onclick=()=>{kiVerlauf=[];route()};
 }
 
 /* ---------- Forum ---------- */
+const forumHinweis=()=>`<div class="msg" style="margin:10px 0 18px">Du schreibst hier als <strong>${esc(me.anzeigename)}</strong>${blTag(me.bundesland)}. Andere sehen nur deinen Nickname und dein Bundesland – deinen echten Namen kennt nur die Verwaltung. <a href="#profil">Nickname ändern</a></div>`;
+const blFilter=(id,val)=>`<label style="max-width:320px">Beiträge von Mitgliedern aus<select id="${id}"><option value="">allen Bundesländern</option><option value="${esc(me.bundesland)}"${val===me.bundesland?' selected':''}>meinem Bundesland (${esc(me.bundesland)})</option>${LAENDER.filter(l=>l!==me.bundesland).map(l=>`<option${l===val?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+let forumBL='';
+const themaZeile=(t,kats)=>{const n=t.forum_beitraege?.[0]?.count??0;return `<a class="item" href="#thema-${t.id}"><strong>${t.angeheftet?'📌 ':''}${esc(t.titel)}</strong><div class="meta">${nameOf(t.autor_id)} · ${kats?esc(kats[t.kategorie_id]||'')+' · ':''}${dt(t.created_at)} · ${n} ${n===1?'Antwort':'Antworten'}</div></a>`};
 async function pForum(){
-  const {data,error}=await sb.from('forum_kategorien').select('*').order('sortierung');err(error);
-  $('#main').innerHTML=`<h2>Forum</h2><div class="list">${data.map(k=>`<a class="item" href="#kat-${k.id}"><strong>${esc(k.name)}</strong><div class="meta">${esc(k.beschreibung)}</div></a>`).join('')}</div>`;
+  const [{data:ks,error},{data:th}]=await Promise.all([
+    sb.from('forum_kategorien').select('*').order('sortierung'),
+    sb.from('forum_themen').select('id,titel,autor_id,created_at,kategorie_id,angeheftet,forum_beitraege(count)').order('created_at',{ascending:false}).limit(60)]);err(error);
+  const K={};ks.forEach(k=>K[k.id]=k.name);
+  $('#main').innerHTML=`<h2>Forum</h2>${forumHinweis()}
+  <div class="list">${ks.map(k=>`<a class="item" href="#kat-${k.id}"><strong>${esc(k.name)}</strong><div class="meta">${esc(k.beschreibung)}</div></a>`).join('')}</div>
+  <div class="toolbar" style="margin-top:28px"><h3 style="margin:0">Neueste Themen</h3>${blFilter('f-bl',forumBL)}</div>
+  <div class="list" id="neu"></div>`;
+  const draw=()=>{const l=(th||[]).filter(t=>!forumBL||people[t.autor_id]?.bundesland===forumBL);
+    $('#neu').innerHTML=l.map(t=>themaZeile(t,K)).join('')||'<p class="meta">Keine Themen gefunden.</p>'};
+  $('#f-bl').onchange=e=>{forumBL=e.target.value;draw()};draw();
 }
 async function pKategorie(id){
   const [{data:k},{data:th,error}]=await Promise.all([
     sb.from('forum_kategorien').select('*').eq('id',id).single(),
-    sb.from('forum_themen').select('id,titel,autor_id,created_at,angeheftet').eq('kategorie_id',id).order('angeheftet',{ascending:false}).order('created_at',{ascending:false})]);err(error);
-  $('#main').innerHTML=`<p><a href="#forum">← Forum</a></p><h2>${esc(k?.name)}</h2>
-  <div class="list">${th.map(t=>`<a class="item" href="#thema-${t.id}"><strong>${t.angeheftet?'📌 ':''}${esc(t.titel)}</strong><div class="meta">${nameOf(t.autor_id)} · ${dt(t.created_at)}</div></a>`).join('')||'<p class="meta">Noch keine Themen.</p>'}</div>
-  <h3 style="margin-top:28px">Neues Thema</h3>
+    sb.from('forum_themen').select('id,titel,autor_id,created_at,angeheftet,forum_beitraege(count)').eq('kategorie_id',id).order('angeheftet',{ascending:false}).order('created_at',{ascending:false})]);err(error);
+  $('#main').innerHTML=`<p><a href="#forum">← Forum</a></p><h2>${esc(k?.name)}</h2>${k?.beschreibung?`<p class="meta">${esc(k.beschreibung)}</p>`:''}
+  ${blFilter('f-bl',forumBL)}
+  <div class="list" id="tl" style="margin-top:12px"></div>
+  <h3 style="margin-top:28px">Neues Thema</h3>${forumHinweis()}
   <form class="f" id="f-thema"><label>Titel<input name="titel" required minlength="3" maxlength="200"></label><label>Text<textarea name="inhalt" required></textarea></label><button class="btn p">Thema eröffnen</button></form>`;
+  const draw=()=>{const l=th.filter(t=>!forumBL||people[t.autor_id]?.bundesland===forumBL);$('#tl').innerHTML=l.map(t=>themaZeile(t)).join('')||'<p class="meta">Noch keine Themen.</p>'};
+  $('#f-bl').onchange=e=>{forumBL=e.target.value;draw()};draw();
   $('#f-thema').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
     const {data,error}=await sb.from('forum_themen').insert({kategorie_id:+id,titel:f.get('titel'),inhalt:f.get('inhalt'),autor_id:me.id}).select('id').single();
     if(error)return alert2(error);location.hash='#thema-'+data.id};
@@ -461,15 +545,259 @@ async function pThema(id){
     sb.from('forum_themen').select('*').eq('id',id).single(),
     sb.from('forum_beitraege').select('*').eq('thema_id',id).order('created_at')]);err(error);
   const del=(a,typ,i)=>(a===me.id||me.is_admin)?` · <button class="btn s" data-del="${typ}" data-id="${i}">Löschen</button>`:'';
-  $('#main').innerHTML=`<p><a href="#kat-${t.kategorie_id}">← zurück</a></p><h2>${esc(t.titel)}</h2>
-  <div class="post">${esc(t.inhalt)}</div><p class="meta">${nameOf(t.autor_id)} · ${dt(t.created_at)}${del(t.autor_id,'forum_themen',t.id)}</p>
-  <div class="list" style="margin-top:20px">${(bs||[]).map(b=>`<div><div class="post">${esc(b.inhalt)}</div><p class="meta">${nameOf(b.autor_id)} · ${dt(b.created_at)}${del(b.autor_id,'forum_beitraege',b.id)}</p></div>`).join('')}</div>
-  <form class="f" id="f-antwort" style="margin-top:16px"><label>Antworten<textarea name="inhalt" required></textarea></label><button class="btn p">Antwort senden</button></form>`;
+  $('#main').innerHTML=`<p><a href="#kat-${t.kategorie_id}">← zurück</a></p><h2>${t.angeheftet?'📌 ':''}${esc(t.titel)}</h2>
+  <p class="meta">${nameOf(t.autor_id)} · ${dt(t.created_at)}${del(t.autor_id,'forum_themen',t.id)}${me.is_admin?` · <button class="btn s" id="b-pin">${t.angeheftet?'Lösen':'Anheften'}</button>`:''}</p>
+  <div class="post">${esc(t.inhalt)}</div>
+  <div class="list" style="margin-top:20px">${(bs||[]).map(b=>`<div><p class="meta" style="margin:0 0 4px">${nameOf(b.autor_id)} · ${dt(b.created_at)}${del(b.autor_id,'forum_beitraege',b.id)}</p><div class="post">${esc(b.inhalt)}</div></div>`).join('')}</div>
+  <form class="f" id="f-antwort" style="margin-top:16px"><label>Antworten als ${esc(me.anzeigename)}<textarea name="inhalt" required></textarea></label><button class="btn p">Antwort senden</button></form>`;
   $('#f-antwort').onsubmit=async e=>{e.preventDefault();const {error}=await sb.from('forum_beitraege').insert({thema_id:+id,inhalt:new FormData(e.target).get('inhalt'),autor_id:me.id});if(error)return alert2(error);route()};
+  const pin=$('#b-pin');if(pin)pin.onclick=async()=>{const {error}=await sb.from('forum_themen').update({angeheftet:!t.angeheftet}).eq('id',id);if(error)return alert2(error);route()};
   $('#main').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
     if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}
     const {error}=await sb.from(b.dataset.del).delete().eq('id',b.dataset.id);if(error)return alert2(error);
     if(b.dataset.del==='forum_themen')location.hash='#kat-'+t.kategorie_id;else route()});
+}
+
+/* ---------- Bibliothek ---------- */
+let pdfjs=null;
+async function ladePdfjs(){
+  if(pdfjs)return pdfjs;
+  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';s.onload=ok;s.onerror=()=>no(new Error('Der PDF-Leser konnte nicht geladen werden.'));document.head.append(s)});
+  pdfjs=window.pdfjsLib;pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';return pdfjs;
+}
+function textAbschnitte(t,seite){
+  t=String(t||'').replace(/\r/g,'').replace(/[ \t ]+/g,' ').replace(/-\n(?=[a-zäöüß])/g,'').trim();
+  if(!t)return [];
+  const MAX=1400,out=[];let cur='';
+  const push=x=>{if(x.trim())out.push(x.trim())};
+  for(const absatz of t.split(/\n\s*\n/)){
+    const x=absatz.replace(/\s*\n\s*/g,' ').trim();if(!x)continue;
+    if(cur&&(cur.length+x.length+1)>MAX){push(cur);cur=''}
+    if(x.length>MAX){const saetze=x.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[x];
+      for(const s of saetze){if((cur.length+s.length)>MAX&&cur){push(cur);cur=''}cur+=s.length>MAX?'':s;if(s.length>MAX)for(let i=0;i<s.length;i+=MAX)push(s.slice(i,i+MAX))}}
+    else cur=cur?cur+'\n'+x:x;
+  }
+  push(cur);
+  return out.filter(s=>s.length>=40||out.length===1).map(text=>({seite,text}));
+}
+async function pdfAbschnitte(file,prog){
+  const lib=await ladePdfjs();
+  const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;const out=[];
+  for(let s=1;s<=doc.numPages;s++){
+    prog&&prog(s,doc.numPages);
+    const tc=await (await doc.getPage(s)).getTextContent();
+    let t='';for(const it of tc.items)t+=it.str+(it.hasEOL?'\n':' ');
+    out.push(...textAbschnitte(t,s));
+  }
+  if(!out.length)throw new Error('In diesem PDF wurde kein Text gefunden (vermutlich ein Scan). Füge den Text stattdessen ein.');
+  return out;
+}
+let bibFilter={q:'',k:'',bl:'',a:''};
+async function pBibliothek(sel){
+  const {data:bs,error}=await sb.from('bibliothek').select('*').order('kategorie').order('titel');err(error);
+  const F=istFunktion();
+  const kats=[...new Set([...BIB_KAT,...bs.map(b=>b.kategorie)])];
+  const arten=[...new Set([...BIB_ARTEN,...bs.map(b=>b.art)])];
+  if(sel)bibFilter={q:'',k:'',bl:'',a:''};
+  $('#main').innerHTML=`<div class="toolbar"><h2 style="margin:0">Bibliothek</h2>${F?'<button class="btn p s" id="b-bneu">Dokument hinzufügen</button>':''}</div>
+  <p class="meta">Broschüren, Ratgeber und Informationen – vor allem der GEW – an einem Ort. Alles hier kennt auch der KI-Assistent und nennt es als Quelle. Fremde Broschüren verlinken wir auf die Originalseite des Herausgebers.</p>
+  <div class="filters">
+    <label>Suchen<input id="bq" value="${esc(bibFilter.q)}" placeholder="z. B. Eingruppierung, Teilzeit"></label>
+    <label>Thema<select id="bk"><option value="">Alle Themen</option>${opts(kats,bibFilter.k)}</select></label>
+    <label>Art<select id="ba"><option value="">Alle Arten</option>${opts(arten,bibFilter.a)}</select></label>
+    <label>Bundesland<select id="bb"><option value="">Alle</option>${opts(LAENDER,bibFilter.bl)}</select></label>
+  </div>
+  ${F?`<form class="f hidden card" id="f-b" style="max-width:none"><input type="hidden" name="id">
+    <h3 style="margin:0" id="fb-h">Dokument hinzufügen</h3>
+    <label>Titel<input name="titel" required minlength="3" maxlength="300"></label>
+    <div class="row2"><label>Herausgeber<input name="herausgeber" list="dl-hg" required value="GEW"></label><label>Art<input name="art" list="dl-ba" required value="Broschüre"></label></div>
+    <div class="row2"><label>Thema<input name="kategorie" list="dl-bk" required></label><label>Bundesland<select name="bundesland"><option value="">bundesweit</option>${opts(LAENDER)}</select></label></div>
+    <div class="row2"><label>Link zur Quelle <small>empfohlen</small><input name="url" type="url" placeholder="https://www.gew.de/…"></label><label>Erschienen / Stand <small>optional</small><input name="erschienen" placeholder="z. B. Februar 2023"></label></div>
+    <label>Kurzbeschreibung <small>in eigenen Worten: Worum geht es, für wen ist es wichtig?</small><textarea name="beschreibung" maxlength="2000"></textarea></label>
+    <fieldset class="card" style="margin:0"><legend>Volltext für die KI (optional)</legend>
+      <label>PDF auswählen <small>Der Text wird direkt in deinem Browser ausgelesen.</small><input type="file" name="pdf" accept="application/pdf"></label>
+      <label class="chk"><input type="checkbox" name="hochladen"> Datei zusätzlich für Mitglieder zum Herunterladen bereitstellen – nur bei eigenen Dokumenten oder mit Erlaubnis des Herausgebers</label>
+      <label>… oder Text einfügen <small>z. B. von einer Webseite</small><textarea name="text" style="min-height:90px"></textarea></label>
+      <p class="meta" style="margin:0" id="fb-vt"></p>
+    </fieldset>
+    <label class="chk"><input type="checkbox" name="ki_aktiv" checked> Der KI-Assistent darf dieses Dokument verwenden</label>
+    <div id="b-msg" class="msg hidden" role="status"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">Speichern</button><button type="button" class="btn" id="b-bab">Abbrechen</button></div>
+    <datalist id="dl-hg">${BIB_HG.map(x=>`<option>${esc(x)}</option>`).join('')}</datalist><datalist id="dl-bk">${kats.map(x=>`<option>${esc(x)}</option>`).join('')}</datalist><datalist id="dl-ba">${arten.map(x=>`<option>${esc(x)}</option>`).join('')}</datalist>
+  </form>`:''}
+  <div id="bll"></div>`;
+  const karte=b=>`<div class="item" id="b-${b.id}">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><strong style="margin-right:4px">${esc(b.titel)}</strong><span class="tag f">${esc(b.herausgeber)}</span><span class="tag">${esc(b.art)}</span>${b.bundesland?blTag(b.bundesland):'<span class="tag">bundesweit</span>'}</div>
+    ${b.beschreibung?`<p style="margin:.45em 0">${esc(b.beschreibung)}</p>`:''}
+    <div class="meta">${b.erschienen?esc(b.erschienen)+' · ':''}${b.ki_aktiv?(b.abschnitte_anzahl?`KI kennt den Volltext (${b.abschnitte_anzahl} Abschnitte)`:'KI kennt Titel und Beschreibung'):'nicht für die KI freigegeben'}</div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0 0">${b.url?`<a class="btn s p" href="${esc(b.url)}" target="_blank" rel="noopener">Öffnen ↗</a>`:''}${b.datei_pfad?`<button class="btn s" data-dl="${b.id}">Datei herunterladen</button>`:''}${F?`<button class="btn s" data-be="${b.id}">Bearbeiten</button><button class="btn s" data-bd="${b.id}">Löschen</button>`:''}</p></div>`;
+  const draw=()=>{const q=bibFilter.q.toLowerCase();
+    const l=bs.filter(b=>(!bibFilter.k||b.kategorie===bibFilter.k)&&(!bibFilter.a||b.art===bibFilter.a)&&(!bibFilter.bl||!b.bundesland||b.bundesland===bibFilter.bl)
+      &&[b.titel,b.beschreibung,b.herausgeber,b.kategorie,b.art,b.bundesland].join(' ').toLowerCase().includes(q));
+    const ks=[...new Set(l.map(b=>b.kategorie))];
+    $('#bll').innerHTML=ks.map(k=>`<h3 style="margin-top:22px">${esc(k)}</h3><div class="list">${l.filter(b=>b.kategorie===k).map(karte).join('')}</div>`).join('')
+      ||`<p class="meta">${bs.length?'Nichts gefunden.':'Noch keine Dokumente.'}</p>`;
+    $('#bll').querySelectorAll('[data-dl]').forEach(x=>x.onclick=async()=>{const b=bs.find(y=>y.id==x.dataset.dl);const w=window.open('','_blank');
+      const {data,error}=await sb.storage.from('bibliothek').createSignedUrl(b.datei_pfad,300);if(error){w&&w.close();return alert2(error)}
+      if(w)w.location=data.signedUrl;else location.href=data.signedUrl});
+    $('#bll').querySelectorAll('[data-be]').forEach(x=>x.onclick=()=>{const b=bs.find(y=>y.id==x.dataset.be);const f=$('#f-b');f.reset();
+      ['id','titel','herausgeber','art','kategorie','bundesland','url','erschienen','beschreibung'].forEach(k=>f[k].value=b[k]??'');f.ki_aktiv.checked=b.ki_aktiv;
+      $('#fb-h').textContent='Dokument bearbeiten';$('#fb-vt').textContent=b.abschnitte_anzahl?`Bisher ${b.abschnitte_anzahl} Abschnitte eingelesen – ein neues PDF oder neuer Text ersetzt sie.`:'';
+      f.classList.remove('hidden');f.scrollIntoView({behavior:'smooth'})});
+    $('#bll').querySelectorAll('[data-bd]').forEach(x=>x.onclick=async()=>{if(x.dataset.c!=='1'){x.dataset.c='1';x.textContent='Wirklich löschen?';return}
+      const b=bs.find(y=>y.id==x.dataset.bd);if(b.datei_pfad)await sb.storage.from('bibliothek').remove([b.datei_pfad]);
+      const {error}=await sb.from('bibliothek').delete().eq('id',b.id);if(error)return alert2(error);go('#bibliothek')});
+  };
+  $('#bq').oninput=e=>{bibFilter.q=e.target.value;draw()};
+  $('#bk').onchange=e=>{bibFilter.k=e.target.value;draw()};
+  $('#ba').onchange=e=>{bibFilter.a=e.target.value;draw()};
+  $('#bb').onchange=e=>{bibFilter.bl=e.target.value;draw()};
+  draw();
+  if(sel){const el=$('#b-'+sel);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
+  if(!F)return;
+  $('#b-bneu').onclick=()=>{const f=$('#f-b');f.reset();f.id.value='';$('#fb-h').textContent='Dokument hinzufügen';$('#fb-vt').textContent='';f.classList.remove('hidden');f.titel.focus()};
+  $('#b-bab').onclick=()=>$('#f-b').classList.add('hidden');
+  $('#f-b').onsubmit=async e=>{e.preventDefault();const f=e.target,g=new FormData(f),m=$('#b-msg'),btn=f.querySelector('button.p');const n=k=>(g.get(k)||'').toString().trim()||null;
+    const o={titel:n('titel'),herausgeber:n('herausgeber')||'GEW',art:n('art')||'Broschüre',kategorie:n('kategorie')||'Allgemein',bundesland:n('bundesland'),url:n('url'),erschienen:n('erschienen'),beschreibung:n('beschreibung'),ki_aktiv:!!g.get('ki_aktiv'),updated_at:new Date().toISOString()};
+    const file=g.get('pdf'),txt=n('text'),hatPdf=file&&file.size>0;
+    if(g.get('hochladen')&&!hatPdf)return say(m,'Zum Bereitstellen bitte eine PDF-Datei auswählen.');
+    btn.disabled=true;
+    try{
+      let id=g.get('id');
+      if(id){const {error}=await sb.from('bibliothek').update(o).eq('id',id);err(error)}
+      else{const {data,error}=await sb.from('bibliothek').insert(o).select('id').single();err(error);id=data.id}
+      let teile=null;
+      if(hatPdf){say(m,'PDF wird gelesen …',true);teile=await pdfAbschnitte(file,(s,v)=>say(m,`Lese Seite ${s} von ${v} …`,true))}
+      else if(txt)teile=textAbschnitte(txt,null);
+      if(teile){say(m,`Speichere ${teile.length} Abschnitte für die KI …`,true);
+        const d=await sb.from('dokument_abschnitte').delete().eq('dokument_id',id);err(d.error);
+        for(let i=0;i<teile.length;i+=100){const {error}=await sb.from('dokument_abschnitte').insert(teile.slice(i,i+100).map((t,j)=>({dokument_id:+id,nr:i+j+1,seite:t.seite,text:t.text.slice(0,4000)})));err(error)}
+        const u=await sb.from('bibliothek').update({abschnitte_anzahl:teile.length}).eq('id',id);err(u.error)}
+      if(hatPdf&&g.get('hochladen')){say(m,'Datei wird hochgeladen …',true);
+        const pfad=`${id}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g,'_')}`;
+        const up=await sb.storage.from('bibliothek').upload(pfad,file,{contentType:'application/pdf'});err(up.error);
+        const alt=bs.find(b=>b.id==id)?.datei_pfad;if(alt)await sb.storage.from('bibliothek').remove([alt]);
+        const u=await sb.from('bibliothek').update({datei_pfad:pfad,datei_name:file.name}).eq('id',id);err(u.error)}
+      go('#bibliothek-'+id);
+    }catch(x){btn.disabled=false;say(m,'Fehler: '+(x.message||x))}
+  };
+}
+
+/* ---------- Urteile & Klagen ---------- */
+let urtFilter={q:'',t:'',e:'',i:'',bl:''};
+const urtKopf=u=>`${esc(u.gericht)}${u.art?' · '+esc(u.art):''}${u.datum?' vom '+datum(u.datum):''}${u.aktenzeichen?' · '+esc(u.aktenzeichen):''}`;
+function urteilForm(u,kfs){u=u||{};const F=istFunktion();
+  return `<form class="f card ${u.id?'':'hidden'}" id="f-u" style="max-width:none"><input type="hidden" name="id" value="${u.id||''}">
+  <h3 style="margin:0">${u.id?'Eintrag bearbeiten':'Urteil oder Klage eintragen'}</h3>
+  <div class="row2"><label>Art<select name="art">${opts(URT_ARTEN,u.art||'Urteil')}</select></label><label>Ergebnis aus Sicht der Lehrkraft<select name="ergebnis">${Object.entries(ERG).map(([k,v])=>`<option value="${k}"${k===(u.ergebnis||'grundsatz')?' selected':''}>${v[0]}</option>`).join('')}</select></label></div>
+  <div class="row2"><label>Gericht <small>z. B. „ArbG Frankfurt“, „LAG Hessen“, „BAG“</small><input name="gericht" required value="${esc(u.gericht)}"></label><label>Instanz<select name="instanz">${Object.entries(INSTANZ).map(([k,v])=>`<option value="${k}"${k===(u.instanz||'ArbG')?' selected':''}>${v}</option>`).join('')}</select></label></div>
+  <div class="row2"><label>Datum <small>optional</small><input type="date" name="datum" value="${esc(u.datum)}"></label><label>Aktenzeichen <small>optional</small><input name="aktenzeichen" value="${esc(u.aktenzeichen)}"></label></div>
+  <div class="row2"><label>Thema<input name="thema" list="dl-ut" required value="${esc(u.thema)}"></label><label>Bundesland <small>optional</small><select name="bundesland"><option value="">–</option>${opts(LAENDER,u.bundesland)}</select></label></div>
+  <label>Titel <small>Worum geht es in einem Satz?</small><input name="titel" required minlength="5" maxlength="300" value="${esc(u.titel)}"></label>
+  <label>Zusammenfassung <small>in eigenen Worten: Sachverhalt und Entscheidung</small><textarea name="kurz" required maxlength="3000">${esc(u.kurz)}</textarea></label>
+  <label>Was bedeutet das für angestellte Lehrkräfte? <small>optional</small><textarea name="bedeutung" maxlength="3000">${esc(u.bedeutung)}</textarea></label>
+  <div class="row2"><label>Link zur Entscheidung <small>optional</small><input type="url" name="url" value="${esc(u.url)}" placeholder="https://…"></label><label>Quelle / Fundstelle <small>optional</small><input name="quelle" value="${esc(u.quelle)}"></label></div>
+  <label>Gehört zur Klärungsfrage <small>optional</small><select name="klaerung_id"><option value="">–</option>${(kfs||[]).map(k=>`<option value="${k.id}"${k.id==u.klaerung_id?' selected':''}>${esc(k.titel)}</option>`).join('')}</select></label>
+  <label class="chk"><input type="checkbox" name="ki_aktiv" ${u.ki_aktiv===false?'':'checked'}> Der KI-Assistent darf diesen Eintrag verwenden</label>
+  ${F?`<label class="chk"><input type="checkbox" name="geprueft" ${u.geprueft?'checked':''}> Geprüft (Funktion)</label>`:'<p class="meta" style="margin:0">Dein Eintrag erscheint als „ungeprüft“, bis ein Funktionsträger ihn geprüft hat.</p>'}
+  <div id="u-msg" class="msg hidden" role="status"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">Speichern</button>${u.id?'':'<button type="button" class="btn" id="b-uab">Abbrechen</button>'}</div>
+  <datalist id="dl-ut">${URT_THEMEN.map(x=>`<option>${esc(x)}</option>`).join('')}</datalist></form>`}
+function urteilSpeichern(){
+  $('#f-u').onsubmit=async e=>{e.preventDefault();const g=new FormData(e.target);const n=k=>(g.get(k)||'').toString().trim()||null;
+    const o={art:g.get('art'),ergebnis:g.get('ergebnis'),gericht:n('gericht'),instanz:g.get('instanz'),datum:n('datum'),aktenzeichen:n('aktenzeichen'),thema:n('thema'),bundesland:n('bundesland'),
+      titel:n('titel'),kurz:n('kurz'),bedeutung:n('bedeutung'),url:n('url'),quelle:n('quelle'),klaerung_id:n('klaerung_id')?+g.get('klaerung_id'):null,ki_aktiv:!!g.get('ki_aktiv'),updated_at:new Date().toISOString()};
+    if(istFunktion())o.geprueft=!!g.get('geprueft');
+    const id=g.get('id');
+    const r=id?await sb.from('urteile').update(o).eq('id',id).select('id').single():await sb.from('urteile').insert(o).select('id').single();
+    if(r.error)return say($('#u-msg'),'Fehler: '+r.error.message);go('#urteil-'+r.data.id)};
+}
+async function pUrteile(){
+  const [{data:us,error},{data:kfs}]=await Promise.all([
+    sb.from('urteile').select('id,art,gericht,instanz,datum,aktenzeichen,thema,titel,kurz,ergebnis,bundesland,geprueft').order('datum',{ascending:false,nullsFirst:false}),
+    sb.from('klaerungsfragen').select('id,titel').neq('status','erledigt').order('prioritaet')]);err(error);
+  const themen=[...new Set([...URT_THEMEN,...us.map(u=>u.thema)])].filter(t=>us.some(u=>u.thema===t));
+  const zahl=e=>us.filter(u=>u.ergebnis===e).length;
+  $('#main').innerHTML=`<div class="toolbar"><h2 style="margin:0">Urteile &amp; Klagen</h2><button class="btn p s" id="b-uneu">Urteil oder Klage eintragen</button></div>
+  <p class="meta">Entscheidungen der Arbeitsgerichte – und des EuGH –, die angestellte Lehrkräfte betreffen. Gewonnene wie verlorene Verfahren, auch frühere Klagen: Aus beiden lernen wir für unsere Musterverfahren.</p>
+  <div class="chips" id="ue">${[['','Alle',us.length],...Object.keys(ERG).map(k=>[k,ERG[k][0],zahl(k)]).filter(x=>x[2])].map(([k,t,z])=>`<button data-e="${k}" class="${urtFilter.e===k?'on':''}">${esc(t)} (${z})</button>`).join('')}</div>
+  <div class="filters">
+    <label>Suchen<input id="uq" value="${esc(urtFilter.q)}" placeholder="z. B. Teilzeit, 9 AZR, Reisekosten"></label>
+    <label>Thema<select id="ut"><option value="">Alle Themen</option>${opts(themen,urtFilter.t)}</select></label>
+    <label>Gericht<select id="ui"><option value="">Alle Gerichte</option>${Object.entries(INSTANZ).map(([k,v])=>`<option value="${k}"${k===urtFilter.i?' selected':''}>${v}</option>`).join('')}</select></label>
+    <label>Bundesland<select id="ub"><option value="">Alle</option>${opts(LAENDER,urtFilter.bl)}</select></label>
+  </div>
+  ${urteilForm(null,kfs)}
+  <div class="list" id="ul"></div>`;
+  const draw=()=>{const q=urtFilter.q.toLowerCase();
+    const l=us.filter(u=>(!urtFilter.e||u.ergebnis===urtFilter.e)&&(!urtFilter.t||u.thema===urtFilter.t)&&(!urtFilter.i||u.instanz===urtFilter.i)&&(!urtFilter.bl||u.bundesland===urtFilter.bl)
+      &&[u.titel,u.kurz,u.gericht,u.aktenzeichen,u.thema].join(' ').toLowerCase().includes(q));
+    $('#ul').innerHTML=l.map(u=>`<a class="item" href="#urteil-${u.id}"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${ergTag(u.ergebnis)}<span class="tag" style="margin:0">${esc(u.thema)}</span>${blTag(u.bundesland)}${u.geprueft?'':'<span class="tag">ungeprüft</span>'}</div>
+      <strong style="display:block;margin-top:6px">${esc(u.titel)}</strong><div class="meta">${urtKopf(u)}</div>
+      <div class="meta" style="margin-top:4px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(u.kurz)}</div></a>`).join('')
+      ||`<p class="meta">${us.length?'Nichts gefunden.':'Noch keine Einträge.'}</p>`};
+  $('#ue').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{urtFilter.e=b.dataset.e;$('#ue').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  $('#uq').oninput=e=>{urtFilter.q=e.target.value;draw()};
+  $('#ut').onchange=e=>{urtFilter.t=e.target.value;draw()};
+  $('#ui').onchange=e=>{urtFilter.i=e.target.value;draw()};
+  $('#ub').onchange=e=>{urtFilter.bl=e.target.value;draw()};
+  draw();
+  $('#b-uneu').onclick=()=>{$('#f-u').classList.toggle('hidden');$('#f-u').gericht.focus()};
+  $('#b-uab').onclick=()=>$('#f-u').classList.add('hidden');
+  urteilSpeichern();
+}
+async function pUrteil(id){
+  const [{data:u,error},{data:kfs}]=await Promise.all([sb.from('urteile').select('*').eq('id',id).single(),
+    sb.from('klaerungsfragen').select('id,titel,status').order('prioritaet')]);err(error);
+  const k=(kfs||[]).find(x=>x.id==u.klaerung_id);
+  const darf=istFunktion()||(u.erstellt_von===me.id&&!u.geprueft);
+  $('#main').innerHTML=`<p><a href="#urteile">← Urteile &amp; Klagen</a></p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${ergTag(u.ergebnis)}<span class="tag" style="margin:0">${esc(u.thema)}</span>${blTag(u.bundesland)}${u.geprueft?'<span class="tag">geprüft</span>':'<span class="tag">ungeprüft</span>'}</div>
+  <h2 style="margin-top:10px">${esc(u.titel)}</h2>
+  <p class="meta">${urtKopf(u)} · ${esc(INSTANZ[u.instanz]||u.instanz)}</p>
+  <h3 style="margin-top:20px">Worum ging es – und wie ging es aus?</h3><div class="post">${esc(u.kurz)}</div>
+  ${u.bedeutung?`<h3 style="margin-top:20px">Was bedeutet das für angestellte Lehrkräfte?</h3><div class="post">${esc(u.bedeutung)}</div>`:''}
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">${u.url?`<a class="btn p s" href="${esc(u.url)}" target="_blank" rel="noopener">Entscheidung im Original ↗</a>`:''}${k?`<a class="btn s" href="#frage-${k.id}">Klärungsfrage: ${esc(k.titel)}</a>`:''}</p>
+  ${u.quelle?`<p class="meta">Quelle: ${esc(u.quelle)}</p>`:''}
+  <p class="meta">Eingetragen ${u.erstellt_von?'von '+nameOf(u.erstellt_von):'vom BAL'} · ${dt(u.created_at)}${u.ki_aktiv?' · für den KI-Assistenten freigegeben':''}</p>
+  ${darf?`<details style="margin-top:20px"><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">Bearbeiten</summary>${urteilForm(u,(kfs||[]).filter(x=>x.status!=='erledigt'||x.id==u.klaerung_id))}
+    <button class="btn s" id="b-udel">Eintrag löschen</button></details>`:''}`;
+  if(!darf)return;
+  urteilSpeichern();
+  $('#b-udel').onclick=async()=>{const b=$('#b-udel');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}
+    const {error}=await sb.from('urteile').delete().eq('id',id);if(error)return alert2(error);location.hash='#urteile'};
+}
+
+/* ---------- Prioritäten ---------- */
+const BUDGET=10,MAXP=5;
+async function pPrio(){
+  const [{data:fs,error},{data:erg},{data:mine}]=await Promise.all([
+    sb.from('klaerungsfragen').select('id,titel,kurz,status,prioritaet').neq('status','erledigt'),
+    sb.rpc('prio_ergebnis'),sb.from('prio_stimmen').select('frage_id,punkte').eq('mitglied_id',me.id)]);err(error);
+  const E={};(erg||[]).forEach(r=>E[r.frage_id]=r);
+  const M={};(mine||[]).forEach(r=>{if(fs.some(f=>f.id==r.frage_id))M[r.frage_id]=r.punkte});
+  const pk=f=>Number(E[f.id]?.punkte||0);
+  const sorted=[...fs].sort((a,b)=>pk(b)-pk(a)||a.prioritaet-b.prioritaet);
+  const max=Math.max(1,...sorted.map(pk));
+  const genutzt=Object.values(M).reduce((a,b)=>a+b,0),frei=BUDGET-genutzt;
+  $('#main').innerHTML=`<div class="toolbar"><h2 style="margin:0">Prioritäten</h2><a class="btn s" href="#klaerung">Thema vorschlagen</a></div>
+  <p class="meta">Worauf sollen sich unsere Klagen konzentrieren? Jedes Mitglied hat <strong>${BUDGET} Punkte</strong> und kann pro Thema bis zu <strong>${MAXP}</strong> vergeben. Du kannst deine Punkte jederzeit umverteilen. Erledigte Themen geben ihre Punkte frei.</p>
+  <div class="sticky"><strong>Noch frei: <span id="frei">${frei}</span> von ${BUDGET} Punkten</strong><span class="dots" aria-hidden="true">${Array.from({length:BUDGET},(_,i)=>`<i class="${i<genutzt?'':'off'}"></i>`).join('')}</span></div>
+  <div id="p-msg" class="msg hidden" role="status"></div>
+  <div class="list">${sorted.map((f,i)=>{const e=E[f.id]||{},mp=M[f.id]||0;
+    return `<div class="item prio"><span class="rank">${i+1}</span>
+    <div><a href="#frage-${f.id}" style="color:var(--ink)"><strong>${esc(f.titel)}</strong></a><span class="tag${f.status==='musterklage'?' f':''}">${STATUS[f.status]||esc(f.status)}</span>
+      <div class="meta" style="margin:4px 0 8px">${esc(f.kurz)}</div>
+      <div class="meta"><strong style="color:var(--ink)">${pk(f)} Punkte</strong> von ${Number(e.stimmen||0)} ${Number(e.stimmen||0)===1?'Mitglied':'Mitgliedern'} · davon ${Number(e.punkte_angestellt||0)} Punkte von Angestellten</div>
+      <div class="bar thin" aria-hidden="true"><i style="width:${Math.round(pk(f)*100/max)}%"></i></div></div>
+    <div class="stepper" role="group" aria-label="Deine Punkte für ${esc(f.titel)}"><button data-p="${f.id}" data-v="${mp-1}" ${mp<=0?'disabled':''} aria-label="Punkt abziehen">−</button><output>${mp}</output><button data-p="${f.id}" data-v="${mp+1}" ${mp>=MAXP||frei<=0?'disabled':''} aria-label="Punkt vergeben">+</button></div></div>`}).join('')||'<p class="meta">Keine offenen Themen. Schlage eines in der Klärungsliste vor.</p>'}</div>
+  ${istFunktion()&&sorted.length?`<div class="card" style="margin-top:28px"><h3>Für Funktionsträger</h3><p class="meta">Übernimmt die aktuelle Reihenfolge der Abstimmung als Priorität in die Klärungsliste.</p><button class="btn s" id="b-pueb">Reihenfolge in die Klärungsliste übernehmen</button></div>`:''}`;
+  $('#main').querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{b.disabled=true;
+    const {error}=await sb.rpc('prio_setzen',{p_frage:+b.dataset.p,p_punkte:+b.dataset.v});
+    if(error){b.disabled=false;return say($('#p-msg'),error.message)}route()});
+  const ue=$('#b-pueb');if(ue)ue.onclick=async()=>{if(ue.dataset.c!=='1'){ue.dataset.c='1';ue.textContent='Wirklich übernehmen?';return}
+    for(const [i,f] of sorted.entries()){const {error}=await sb.from('klaerungsfragen').update({prioritaet:i+1}).eq('id',f.id);if(error)return say($('#p-msg'),'Fehler: '+error.message)}
+    say($('#p-msg'),'Reihenfolge übernommen.',true);ue.textContent='Übernommen';ue.disabled=true};
 }
 
 /* ---------- Räume ---------- */
@@ -565,7 +893,8 @@ async function pProfil(){
   $('#main').innerHTML=`<h2>Mein Profil</h2><p class="meta">Mitgliedsnummer ${p.mitgliedsnummer} · Status: ${esc(p.mitglied_status)}${p.funktion?' · Funktion: '+esc(p.funktion):''}</p>
   <form class="f" id="f-prof">
     <h3>Für Mitglieder sichtbar</h3>
-    <label>Anzeigename<input name="anzeigename" value="${esc(p.anzeigename)}" required minlength="2" maxlength="40"></label>
+    <label>Nickname <small>So erscheinst du im Forum und überall im Mitgliederbereich – bitte nicht dein echter Name. Dein Bundesland wird als Tag angezeigt.</small><input name="anzeigename" value="${esc(p.anzeigename)}" required minlength="2" maxlength="40"></label>
+    ${nickHatName(p.anzeigename,q.vorname,q.nachname)?'<div class="msg">Dein Nickname enthält deinen echten Namen. Bitte wähle einen anderen, damit du im Forum nicht erkennbar bist.</div>':''}
     <div class="row2"><label>Bundesland<select name="bundesland">${opts(LAENDER,p.bundesland)}</select></label><label>Schulform<select name="schulform"><option value=""></option>${opts(SCHULFORMEN,p.schulform)}</select></label></div>
     <div class="seg"><label><input type="radio" name="beschaeftigung" value="angestellt" ${p.beschaeftigung==='angestellt'?'checked':''}> angestellt</label><label><input type="radio" name="beschaeftigung" value="beamtet" ${p.beschaeftigung==='beamtet'?'checked':''} ${p.funktion?'disabled':''}> verbeamtet</label></div>
     <label class="chk"><input type="checkbox" name="befristet" ${p.befristet?'checked':''}> befristeter Vertrag</label>
@@ -595,6 +924,7 @@ async function pProfil(){
   $('#b-del').onclick=async()=>{const b=$('#b-del');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Endgültig löschen – sicher?';return}
     const {error}=await sb.rpc('konto_loeschen');if(error)return alert2(error);await sb.auth.signOut();location.hash='#start'};
   $('#f-prof').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const n=k=>(f.get(k)||'').trim()||null;
+    if(nickHatName(f.get('anzeigename'),f.get('vorname'),f.get('nachname')))return say($('#prof-msg'),'Bitte wähle einen Nickname ohne deinen echten Vor- oder Nachnamen.');
     const r1=await sb.from('profiles').update({anzeigename:f.get('anzeigename'),bundesland:f.get('bundesland'),schulform:n('schulform'),beschaeftigung:f.get('beschaeftigung')||p.beschaeftigung,befristet:!!f.get('befristet'),bio:n('bio')}).eq('id',me.id);
     const zw=f.get('zahlweise');const iban=(f.get('iban')||'').replace(/\s+/g,'').toUpperCase()||null;
     if(zw==='sepa'&&(!iban||!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)||!n('kontoinhaber')))return say($('#prof-msg'),'Für die Lastschrift bitte Kontoinhaber und eine gültige IBAN angeben.');
@@ -615,7 +945,7 @@ async function pVerwaltung(){
     <p style="display:flex;gap:8px;margin:.6em 0 0"><button class="btn s p" data-st="aktiv" data-id="${p.id}">Freischalten</button><button class="btn s" data-st="abgelehnt" data-id="${p.id}">Ablehnen</button></p></div>`}).join('')||'<p class="meta">Keine offenen Anträge.</p>'}</div>
   <h3 style="margin-top:28px">Alle Mitglieder</h3>
   <div class="scroll"><table class="tbl"><thead><tr><th>Nr.</th><th>Name</th><th>Beschäftigung</th><th>Status</th><th>Funktion</th><th>Beitrag bezahlt bis</th><th>Verwaltung</th></tr></thead><tbody>
-  ${ps.map(p=>{const q=P[p.id]||{};return `<tr><td>${p.mitgliedsnummer}</td><td>${esc(q.vorname)} ${esc(q.nachname)}<div class="meta">${esc(p.anzeigename)} · ${esc(p.bundesland)}</div></td><td>${esc(p.beschaeftigung)}</td>
+  ${ps.map(p=>{const q=P[p.id]||{};return `<tr><td>${p.mitgliedsnummer}</td><td>${esc(q.vorname)} ${esc(q.nachname)}<div class="meta">Nickname: ${esc(p.anzeigename)} · ${esc(p.bundesland)}</div>${nickHatName(p.anzeigename,q.vorname,q.nachname)?'<span class="tag f" style="margin:4px 0 0">Nickname enthält Klarnamen</span>':''}</td><td>${esc(p.beschaeftigung)}</td>
     <td><select data-stsel="${p.id}" style="min-width:130px">${['beantragt','aktiv','abgelehnt','ausgetreten'].map(s=>`<option${s===p.mitglied_status?' selected':''}>${s}</option>`).join('')}</select></td>
     <td>${p.beschaeftigung==='angestellt'?`<input data-fn="${p.id}" value="${esc(p.funktion)}" placeholder="z. B. Vorsitz" style="min-width:150px">`:'<span class="meta">nur für Angestellte</span>'}</td>
     <td><input type="date" data-bez="${p.id}" value="${q.beitrag_bezahlt_bis||''}" style="min-width:150px"><div class="meta">${q.zahlweise==='sepa'?'SEPA':'Überweisung'}</div></td>
@@ -642,6 +972,7 @@ function alert2(e){const m=$('#main');const d=document.createElement('div');d.cl
 /* ---------- Beitritt / Login ---------- */
 $('#f-join').onsubmit=async e=>{
   e.preventDefault();const f=new FormData(e.target);const m=$('#join-msg');const g=k=>(f.get(k)||'').toString().trim();
+  if(nickHatName(g('anzeigename'),g('vorname'),g('nachname')))return say(m,'Bitte wähle einen Nickname ohne deinen echten Vor- oder Nachnamen – im Forum soll dich niemand erkennen.');
   const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
   const {data,error}=await sb.auth.signUp({email:g('email'),password:f.get('passwort'),options:{emailRedirectTo:location.origin+location.pathname,data:{
     vorname:g('vorname'),nachname:g('nachname'),anzeigename:g('anzeigename'),bundesland:g('bundesland'),schulform:g('schulform'),

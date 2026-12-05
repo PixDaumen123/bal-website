@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
     const block = treffer.length
       ? treffer.map((t, i) => `[${i + 1}] ${ART[t.typ] ?? t.typ} – ${t.quelle}\nTitel: ${t.titel}\n${t.auszug.slice(0, 1800)}`).join("\n\n---\n\n")
       : "(keine passenden Quellen gefunden)";
-    const system = `Du bist der KI-Assistent des BAL – Bund der Angestellten Lehrkräfte, einer Gewerkschaft für angestellte (nicht verbeamtete) Lehrkräfte im öffentlichen Dienst in Deutschland.
+    const system = `Du bist der KI-Assistent des BAL – Bund der Angestellten Lehrkräfte, eines Vereins (in Gründung) für angestellte (nicht verbeamtete) Lehrkräfte im öffentlichen Dienst in Deutschland.
 
 So antwortest du:
 - Auf Deutsch, kurz und klar, parteiisch im Sinne der angestellten Lehrkräfte: Rechte und Ansprüche offensiv aufzeigen, Fristen und konkrete nächste Schritte nennen (schriftlich geltend machen, dokumentieren, in der Klärungsliste als betroffen melden).
